@@ -1,6 +1,6 @@
 @extends('admin.layouts.admin')
 
-@section('title', __('cms.categories.edit'))
+@section('title', 'Edit Category')
 
 @section('content')
 <div class="container-fluid">
@@ -8,7 +8,7 @@
         <div class="col-12">
             <div class="card">
                 <div class="card-header">
-                    <h3 class="card-title">@lang('cms.categories.edit')</h3>
+                    <h3 class="card-title">Edit Category</h3>
                 </div>
                 <div class="card-body">
                     @if ($errors->any())
@@ -44,15 +44,15 @@
                                         @endphp
                                         <div class="tab-pane fade show {{ $loop->first ? 'active' : '' }}" id="{{ $language->name }}" role="tabpanel">
                                             <div class="mb-3">
-                                                <label class="form-label">@lang('cms.categories.name') ({{ $language->code }}) @if($language->code == config('app.locale')) <span class="text-danger">*</span> @endif</label>
+                                                <label class="form-label">Name ({{ $language->code }}) @if($language->code == config('app.locale')) <span class="text-danger">*</span> @endif</label>
                                                 <input type="text" name="translations[{{ $language->code }}][name]" class="form-control" value="{{ old('translations.'.$language->code.'.name', $translation->name ?? '') }}">
                                             </div>
                                             <div class="mb-3">
-                                                <label class="form-label">@lang('cms.categories.description') ({{ $language->code }})</label>
+                                                <label class="form-label">Description ({{ $language->code }})</label>
                                                 <textarea name="translations[{{ $language->code }}][description]" class="form-control ck-editor-multi-languages">{{ old('translations.'.$language->code.'.description', $translation->description ?? '') }}</textarea>
                                             </div>
                                             <div class="mb-3">
-                                                <label class="form-label">@lang('cms.categories.image') ({{ $language->code }})</label>
+                                                <label class="form-label">Image ({{ $language->code }})</label>
                                                 <input class="form-control" type="file" name="translations[{{ $language->code }}][image_url]">
                                                 @if(isset($translation->image_url) && Storage::disk('public')->exists($translation->image_url))
                                                     <div class="mt-2">
@@ -82,15 +82,15 @@
                                         </div>
                                         <div class="mb-3 form-check form-switch">
                                             <input class="form-check-input" type="checkbox" role="switch" id="status" name="status" value="1" {{ old('status', $category->status) ? 'checked' : '' }}>
-                                            <label class="form-check-label" for="status">@lang('cms.categories.status') (Aktif)</label>
+                                            <label class="form-check-label" for="status">Status (Active)</label>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <button type="submit" class="btn btn-primary mt-3">@lang('cms.categories.button')</button>
-                        <a href="{{ route('admin.categories.index') }}" class="btn btn-secondary mt-3">Batal</a>
+                        <button type="submit" class="btn btn-primary mt-3">Update</button>
+                        <a href="{{ route('admin.categories.index') }}" class="btn btn-secondary mt-3">Cancel</a>
                     </form>
                 </div>
             </div>

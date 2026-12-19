@@ -45,7 +45,7 @@
         margin: 0;
         font-size: 24px;
         font-weight: 700;
-        color: #343a40;
+        color: #b94c25;
     }
     .card {
         border: none;
@@ -54,10 +54,13 @@
     .card-header {
         background-color: #fff;
         border-bottom: 1px solid #f4f4f4;
+        font-weight: 600;
+        color: #a44a2f;
     }
     .table a {
         text-decoration: none;
         font-weight: 500;
+        color: #b94c25;
     }
     .table a:hover {
         text-decoration: underline;
@@ -66,12 +69,13 @@
 @endsection
 
 @section('content')
-    <div class="container mt-4">
+    <div class="container-fluid mt-4">
+        <h3 class="mb-4" style="color: #b94c25; font-weight: 600;">Dashboard</h3>
         <div class="row g-4">
             <!-- Total Produk -->
             <div class="col-lg-3 col-md-6">
                 <div class="dashboard-item">
-                    <div class="icon-container" style="background-color: #17a2b8;">
+                    <div class="icon-container" style="background-color: #b94c25;">
                         <i class="fas fa-box"></i>
                     </div>
                     <div class="text-container">
@@ -84,7 +88,7 @@
             <!-- Total Kategori -->
             <div class="col-lg-3 col-md-6">
                 <div class="dashboard-item">
-                    <div class="icon-container" style="background-color: #28a745;">
+                    <div class="icon-container" style="background-color: #d8693a;">
                         <i class="fas fa-th-large"></i>
                     </div>
                     <div class="text-container">
@@ -97,7 +101,7 @@
             <!-- Total Pelanggan -->
             <div class="col-lg-3 col-md-6">
                 <div class="dashboard-item">
-                    <div class="icon-container" style="background-color: #ffc107;">
+                    <div class="icon-container" style="background-color: #a44a2f;">
                         <i class="fas fa-users"></i>
                     </div>
                     <div class="text-container">

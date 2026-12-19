@@ -7,7 +7,7 @@
     <!-- Card Heading -->
     <div class="card mt-4">
         <div class="card-header card-header-bg text-white">
-            <h6>{{ __('cms.menu_items.edit') }}</h6>
+            <h6>Edit Menu Item</h6>
         </div>
     </div>
 
@@ -24,7 +24,7 @@
             
                 <!-- Select Menu -->
                 <div class="mb-3">
-                    <label for="menu_id" class="form-label">{{ __('cms.menu_items.select_menu') }}</label>
+                    <label for="menu_id" class="form-label">Select Menu</label>
                     <select name="menu_id" id="menu_id" class="form-control">
                         @foreach($menus as $menu)
                             <option value="{{ $menu->id }}" {{ $menuItem->menu_id == $menu->id ? 'selected' : '' }}>
@@ -36,9 +36,9 @@
             
                 <!-- Parent Item -->
                 <div class="mb-3">
-                    <label for="parent_id" class="form-label">{{ __('cms.menu_items.parent_item') }}</label>
+                    <label for="parent_id" class="form-label">Parent Item</label>
                     <select name="parent_id" id="parent_id" class="form-control">
-                        <option value="">{{ __('cms.menu_items.parent_none') }}</option>
+                        <option value="">None</option>
                         @foreach($menuItem->menu->menuItems as $parentItem)
                             <option value="{{ $parentItem->id }}" {{ $menuItem->parent_id == $parentItem->id ? 'selected' : '' }}>
                                 {{ optional($parentItem->translations->first())->title ?? 'No Title' }}
@@ -49,7 +49,7 @@
             
                 <!-- Order Number -->
                 <div class="mb-3">
-                    <label for="order_number" class="form-label">{{ __('cms.menu_items.order_number') }}</label>
+                    <label for="order_number" class="form-label">Order Number</label>
                     <input type="number" name="order_number" id="order_number" class="form-control"
                            value="{{ $menuItem->order_number }}" required>
                 </div>
@@ -69,7 +69,7 @@
                 <div class="tab-content mt-3">
                     @foreach ($languages as $language)
                         <div class="tab-pane fade {{ $loop->first ? 'show active' : '' }}" id="{{ $language->code }}">
-                            <label class="form-label">{{ __('cms.menu_items.title') }} ({{ $language->code }})</label>
+                            <label class="form-label">Title ({{ $language->code }})</label>
                             <input type="text" name="title[{{ $language->code }}]" class="form-control"
                                    value="{{ optional($menuItem->translations->where('language_code', $language->code)->first())->title }}"
                                    required>
@@ -78,7 +78,7 @@
                 </div>
             
                 <!-- Submit Button -->
-                <button type="submit" class="mt-3 btn btn-success">{{ __('cms.menu_items.update_button') }}</button>
+                <button type="submit" class="mt-3 btn btn-success">Update</button>
             </form>            
         </div>
     </div>

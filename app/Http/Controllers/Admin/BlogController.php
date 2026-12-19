@@ -108,7 +108,7 @@ class BlogController extends Controller
 
             DB::commit();
 
-            return redirect()->route('admin.blogs.index')->with('success', __('cms.blogs.success_update'));
+            return redirect()->route('admin.blogs.index')->with('success', __('blogs.success_update'));
         } catch (\Exception $e) {
             DB::rollBack();
             Log::error('Failed to update blog post: ' . $e->getMessage());
@@ -128,7 +128,7 @@ class BlogController extends Controller
             }
             $blog->delete();
             DB::commit();
-            return response()->json(['success' => true, 'message' => __('cms.blogs.success_delete')]);
+            return response()->json(['success' => true, 'message' => 'Blog post deleted successfully.']);
         } catch (\Exception $e) {
             DB::rollBack();
             Log::error('Failed to delete blog post: ' . $e->getMessage());

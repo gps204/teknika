@@ -4,7 +4,7 @@
 @section('content')
     <div class="card mt-4">
         <div class="card-header card-header-bg text-white">
-            <h6 class="d-flex align-items-center mb-0 dt-heading">{{ __('cms.banners.edit_banner') }}</h6>
+            <h6 class="d-flex align-items-center mb-0 dt-heading">Edit Banner</h6>
         </div>
         <div class="card-body">
             <form action="{{ route('admin.banners.update', $banner->id) }}" method="POST" enctype="multipart/form-data">
@@ -21,13 +21,13 @@
                 @endif
 
                 <div class="form-group">
-                    <label for="type">{{ __('cms.banners.banner_type') }}</label>
+                    <label for="type">Banner Type</label>
                     <select name="type" class="form-control" required>
-                        <option value="promotion" {{ $banner->type == 'promotion' ? 'selected' : '' }}>{{ __('cms.banners.promotion') }}</option>
-                        <option value="sale" {{ $banner->type == 'sale' ? 'selected' : '' }}>{{ __('cms.banners.sale') }}</option>
-                        <option value="seasonal" {{ $banner->type == 'seasonal' ? 'selected' : '' }}>{{ __('cms.banners.seasonal') }}</option>
-                        <option value="featured" {{ $banner->type == 'featured' ? 'selected' : '' }}>{{ __('cms.banners.featured') }}</option>
-                        <option value="announcement" {{ $banner->type == 'announcement' ? 'selected' : '' }}>{{ __('cms.banners.announcement') }}</option>
+                        <option value="promotion" {{ $banner->type == 'promotion' ? 'selected' : '' }}>Promotion</option>
+                        <option value="sale" {{ $banner->type == 'sale' ? 'selected' : '' }}>Sale</option>
+                        <option value="seasonal" {{ $banner->type == 'seasonal' ? 'selected' : '' }}>Seasonal</option>
+                        <option value="featured" {{ $banner->type == 'featured' ? 'selected' : '' }}>Featured</option>
+                        <option value="announcement" {{ $banner->type == 'announcement' ? 'selected' : '' }}>Announcement</option>
                     </select>
                 </div>
 
@@ -55,7 +55,7 @@
                                 <div class="tab-pane fade show {{ $loop->first ? 'active' : '' }}" 
                                      id="{{ $language->name }}" role="tabpanel">
                                     <div class="form-group">
-                                        <label for="languages[{{ $index }}][title]">{{ __('cms.banners.title') }}</label>
+                                        <label for="languages[{{ $index }}][title]">Title</label>
                                         <input type="text" name="languages[{{ $index }}][title]" 
                                                class="form-control @error('languages.' . $index . '.title') is-invalid @enderror"
                                                value="{{ old('languages.' . $index . '.title', $bannerTranslation->title ?? '') }}" required>
@@ -65,7 +65,7 @@
                                     </div>
                                     
                                     <div class="form-group">
-                                        <label for="languages[{{ $index }}][description]">{{ __('cms.banners.description') }}</label>
+                                        <label for="languages[{{ $index }}][description]">Description</label>
                                         <textarea name="languages[{{ $index }}][description]" 
                                                   class="form-control @error('languages.' . $index . '.description') is-invalid @enderror"
                                                   rows="3">{{ old('languages.' . $index . '.description', $bannerTranslation->description ?? '') }}</textarea>
@@ -74,11 +74,11 @@
                                         @enderror
                                     </div> 
                                                                  
-                                    <label class="form-label mt-2">{{ __('cms.banners.image') }} ({{ $language->code }})</label>
+                                    <label class="form-label mt-2">Image ({{ $language->code }})</label>
 
                                     <div class="input-group">
                                         <label for="image_file_{{ $language->code }}" class="btn btn-primary">
-                                            {{ __('cms.banners.choose_file') }}
+                                            Choose File
                                         </label>
                                         <input type="file" id="image_file_{{ $language->code }}" name="languages[{{ $index }}][image]" 
                                             class="d-none form-control @error('languages.' . $index . '.image') is-invalid @enderror"
@@ -99,7 +99,7 @@
                                     @enderror
                                         <img id="image_preview_img_{{ $language->code }}" 
                                         src="{{ !empty($bannerTranslation->image_url) ? Storage::url($bannerTranslation->image_url) : asset('images/placeholder.png') }}" 
-                                        alt="{{ __('cms.banners.image_preview') }}" 
+                                        alt="Image Preview" 
                                         class="img-thumbnail" style="max-width: 100px;">                                  
                                     <input type="hidden" name="languages[{{ $index }}][language_code]" value="{{ $language->code }}"> 
 
@@ -107,18 +107,18 @@
                             @endforeach
                         </div>
                     @else
-                        <p class="text-danger">{{ __('cms.banners.no_languages_available') }}</p>
+                        <p class="text-danger">No languages available.</p>
                     @endif
                 </div>
-                <button type="submit" class="btn btn-primary mt-3">{{ __('cms.banners.save') }}</button>
-                <a href="{{ route('admin.banners.index') }}" class="btn btn-secondary mt-3">{{ __('cms.banners.button_back') }}</a>
+                <button type="submit" class="btn btn-primary mt-3">Save</button>
+                <a href="{{ route('admin.banners.index') }}" class="btn btn-secondary mt-3">Back</a>
             </form>
         </div>
     </div>
 <script>
 function updateFileName(input, langCode) {
     let fileNameSpan = document.getElementById('file-name-' + langCode);
-    fileNameSpan.textContent = input.files.length > 0 ? input.files[0].name : '{{ __("cms.banners.no_file_chosen") }}';
+    fileNameSpan.textContent = input.files.length > 0 ? input.files[0].name : 'No file chosen';
 }
 
 function previewImage(input, langCode) {

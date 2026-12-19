@@ -31,8 +31,8 @@ class LanguageController extends Controller
                 ->addColumn('action', function ($row) {
                     $editUrl = route('admin.languages.edit', $row->id);
                     $deleteUrl = route('admin.languages.destroy', $row->id);
-                    $btn = '<a href="'.$editUrl.'" class="btn btn-primary btn-sm">'.__('cms.languages.edit').'</a> ';
-                    $btn .= '<button class="btn btn-danger btn-sm delete-btn" data-url="'.$deleteUrl.'">'.__('cms.languages.delete').'</button>';
+                    $btn = '<a href="'.$editUrl.'" class="btn btn-primary btn-sm">Edit</a> ';
+                    $btn .= '<button class="btn btn-danger btn-sm delete-btn" data-url="'.$deleteUrl.'">Delete</button>';
                     return $btn;
                 })
                 ->rawColumns(['status', 'action'])
@@ -55,7 +55,7 @@ class LanguageController extends Controller
 
         Language::create($request->all());
 
-        return redirect()->route('admin.languages.index')->with('success', __('cms.languages.success_create'));
+        return redirect()->route('admin.languages.index')->with('success', 'Language created successfully.');
     }
 
     public function edit(Language $language)
@@ -73,22 +73,22 @@ class LanguageController extends Controller
 
         $language->update($request->all());
 
-        return redirect()->route('admin.languages.index')->with('success', __('cms.languages.success_update'));
+        return redirect()->route('admin.languages.index')->with('success', 'Language updated successfully.');
     }
 
     public function destroy(Language $language)
     {
         // Prevent deleting the default language
         if ($language->code === config('app.locale')) {
-            return response()->json(['success' => false, 'message' => __('cms.languages.error_delete_default')], 403);
+            return response()->json(['success' => false, 'message' => 'Cannot delete the default language.'], 403);
         }
 
         try {
             $language->delete();
-            return response()->json(['success' => true, 'message' => __('cms.languages.success_delete')]);
+            return response()->json(['success' => true, 'message' => 'Language deleted successfully.']);
         } catch (\Exception $e) {
             Log::error('Failed to delete language: ' . $e->getMessage());
-            return response()->json(['success' => false, 'message' => __('cms.languages.error_delete')], 500);
+            return response()->json(['success' => false, 'message' => 'Failed to delete language.'], 500);
         }
     }
 
@@ -103,13 +103,13 @@ class LanguageController extends Controller
 
         // Prevent deactivating the default language
         if ($language->code === config('app.locale') && $request->status == 0) {
-            return response()->json(['success' => false, 'message' => __('cms.languages.error_deactivate_default')], 403);
+            return response()->json(['success' => false, 'message' => 'Cannot deactivate the default language.'], 403);
         }
 
         try {
             $language->status = $request->status;
             $language->save();
-            return response()->json(['success' => true, 'message' => __('cms.languages.status_updated')]);
+            return response()->json(['success' => true, 'message' => 'Language status updated successfully.']);
         } catch (\Exception $e) {
             Log::error('Failed to update language status: ' . $e->getMessage());
             return response()->json(['success' => false, 'message' => 'Error updating status!'], 500);

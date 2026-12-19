@@ -1,6 +1,6 @@
 @extends('admin.layouts.admin')
 
-@section('title', __('cms.languages.title_list'))
+@section('title', 'Language List')
 
 @section('content')
 <div class="container-fluid">
@@ -8,10 +8,10 @@
         <div class="col-12">
             <div class="card">
                 <div class="card-header">
-                    <h3 class="card-title">{{ __('cms.languages.title_list') }}</h3>
+                    <h3 class="card-title">Language List</h3>
                     <div class="card-tools">
                         <a href="{{ route('admin.languages.create') }}" class="btn btn-success btn-sm">
-                            <i class="fas fa-plus"></i> {{ __('cms.languages.add_new') }}
+                            <i class="fas fa-plus"></i> Add New
                         </a>
                     </div>
                 </div>
@@ -20,10 +20,10 @@
                         <thead>
                             <tr>
                                 <th>#</th>
-                                <th>{{ __('cms.languages.name') }}</th>
-                                <th>{{ __('cms.languages.code') }}</th>
-                                <th>{{ __('cms.languages.status') }}</th>
-                                <th>{{ __('cms.languages.action') }}</th>
+                                <th>Name</th>
+                                <th>Code</th>
+                                <th>Status</th>
+                                <th>Action</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -56,9 +56,6 @@ $(function () {
             {data: 'status', name: 'status', orderable: false, searchable: false},
             {data: 'action', name: 'action', orderable: false, searchable: false},
         ],
-        language: {
-            url: '{{ asset('admin/plugins/datatables-i18n/'.app()->getLocale().'.json') }}'
-        },
         responsive: true,
         autoWidth: false,
     });
@@ -98,14 +95,14 @@ $(function () {
         var url = $(this).data('url');
 
         Swal.fire({
-            title: '{{ __("cms.languages.confirm_delete") }}',
-            text: '{{ __("cms.languages.confirm_delete_text") }}',
+            title: 'Are you sure?',
+            text: 'You won\'t be able to revert this!',
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#3085d6',
             cancelButtonColor: '#d33',
-            confirmButtonText: '{{ __("cms.languages.delete") }}',
-            cancelButtonText: '{{ __("cms.languages.cancel") }}'
+            confirmButtonText: 'Yes, delete it!',
+            cancelButtonText: 'Cancel'
         }).then((result) => {
             if (result.isConfirmed) {
                 $.ajax({
@@ -114,7 +111,7 @@ $(function () {
                     data: { _token: '{{ csrf_token() }}' },
                     success: function(response) {
                         if (response.success) {
-                            Swal.fire('{{ __("cms.success") }}', response.message, 'success');
+                            Swal.fire('Success', response.message, 'success');
                             table.ajax.reload();
                         } else {
                             Swal.fire('Error!', response.message, 'error');

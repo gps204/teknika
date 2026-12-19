@@ -4,8 +4,8 @@
 <div class="container mt-4">
     <div class="card">
         <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
-            <h6>{{ __('cms.blogs.title_list') }}</h6>
-            <a href="{{ route('admin.blogs.create') }}" class="btn btn-light btn-sm">{{ __('cms.blogs.add_new') }}</a>
+            <h6>Blog List</h6>
+            <a href="{{ route('admin.blogs.create') }}" class="btn btn-light btn-sm">Add New</a>
         </div>
         <div class="card-body">
             @if (session('success'))
@@ -18,11 +18,11 @@
                 <table class="table table-bordered table-striped" id="blogs-table">
                     <thead>
                         <tr>
-                            <th>{{ __('cms.blogs.id') }}</th>
-                            <th>{{ __('cms.blogs.title') }}</th>
-                            <th>{{ __('cms.blogs.author') }}</th>
-                            <th>{{ __('cms.blogs.status') }}</th>
-                            <th>{{ __('cms.blogs.actions') }}</th>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Author</th>
+                            <th>Status</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
                 </table>
@@ -79,31 +79,31 @@ $(function() {
             },
             success: function(response) {
                 if(response.success) {
-                    toastr.success(response.message, '{{ __('cms.blogs.success') }}');
+                    toastr.success(response.message, 'Success');
                     table.ajax.reload(null, false); // reload datatable
                 } else {
-                    toastr.error('{{ __('cms.blogs.error') }}', 'Error');
+                    toastr.error('Error', 'Error');
                 }
             },
             error: function() {
-                toastr.error('{{ __('cms.blogs.error') }}', 'Error');
+                toastr.error('Error', 'Error');
             }
         });
     });
 
     // Handle delete button click
-    $('#blogs-table').on('click', '.delete-btn', function() {
+    $('#blogs-table tbody').on('click', '.delete-btn', function() {
         var deleteUrl = $(this).data('url');
         
         Swal.fire({
-            title: '{{ __('cms.blogs.confirm_delete_title') }}',
-            text: '{{ __('cms.blogs.confirm_delete_body') }}',
+            title: 'Are you sure?',
+            text: "You won't be able to revert this!",
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#d33',
             cancelButtonColor: '#3085d6',
-            confirmButtonText: '{{ __('cms.blogs.delete') }}',
-            cancelButtonText: '{{ __('cms.blogs.cancel') }}'
+            confirmButtonText: 'Yes, delete it!',
+            cancelButtonText: 'Cancel'
         }).then((result) => {
             if (result.isConfirmed) {
                 $.ajax({
@@ -115,7 +115,7 @@ $(function() {
                     },
                     success: function(response) {
                         if(response.success) {
-                            toastr.success(response.message, '{{ __('cms.blogs.success') }}');
+                            toastr.success(response.message, 'Success');
                             table.ajax.reload();
                         }
                     }

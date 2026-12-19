@@ -6,7 +6,7 @@
     <div class="container mt-4">
         <div class="card">
             <div class="card-header card-header-bg text-white">
-                <h6>{{ __('cms.attributes.title_edit') }}</h6>
+                <h6>Edit Attribute</h6>
             </div>
             <div class="card-body">
                 @if ($errors->any())
@@ -24,7 +24,7 @@
                     @method('PUT')
 
                     <div class="mb-3">
-                        <label for="name" class="form-label">{{ __('cms.attributes.attribute_name') }}</label>
+                        <label for="name" class="form-label">Attribute Name</label>
                         <input type="text" name="name" id="name" class="form-control @error('name') is-invalid @enderror"
                                value="{{ old('name', $attribute->name) }}" required>
                         @error('name')
@@ -33,21 +33,21 @@
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label">{{ __('cms.attributes.attribute_values') }}</label>
+                        <label class="form-label">Attribute Values</label>
                         <div id="attribute-values-container">
                             @foreach ($attribute->values as $value)
                                 <div class="input-group mb-2">
                                     <input type="text" name="values[{{ $value->id }}]" class="form-control"
                                            value="{{ old('values.'.$value->id, $value->value) }}">
-                                    <button type="button" class="btn btn-danger remove-value">{{ __('cms.attributes.remove_value') }}</button>
+                                    <button type="button" class="btn btn-danger remove-value">Remove</button>
                                 </div>
                             @endforeach
                         </div>
-                        <button type="button" id="add-value" class="btn btn-primary mt-2">{{ __('cms.attributes.add_value') }}</button>
+                        <button type="button" id="add-value" class="btn btn-primary mt-2">Add Value</button>
                     </div>
 
                         <div class="mb-3">
-                            <label class="form-label">{{ __('cms.attributes.translations') }}</label>
+                            <label class="form-label">Translations</label>
                             <ul class="nav nav-tabs" id="languageTabs" role="tablist">
                                 @foreach ($languages as $language)
                                     <li class="nav-item">
@@ -66,7 +66,7 @@
                             @foreach ($languages as $language)
                                 <div class="tab-pane fade show {{ $loop->first ? 'active' : '' }}" 
                                      id="{{ $language->code }}">
-                                    <label class="form-label">{{ __('cms.attributes.translated_value') }} ({{ $language->name }})</label>
+                                    <label class="form-label">Translated Value ({{ $language->name }})</label>
                                     <input type="text" 
                                            name="translations[{{ $language->code }}]" 
                                            class="form-control"
@@ -77,7 +77,7 @@
                     </div>
 
                     <button type="submit" class="btn btn-success mt-3" style="width: auto; max-width: 200px;">
-                        {{ __('cms.attributes.update_attribute') }}
+                        Update Attribute
                     </button>
                 </form>
             </div>

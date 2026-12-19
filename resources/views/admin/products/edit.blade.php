@@ -4,7 +4,7 @@
 
 <div class="card mt-4">
     <div class="card-header card-header-bg text-white">
-        <h6 class="d-flex align-items-center mb-0">{{ __('cms.products.title_edit') }}</h6>
+        <h6 class="d-flex align-items-center mb-0">Edit Product</h6>
     </div>
     <div class="card-body">
         <form action="{{ route('admin.products.update', $product->id) }}" method="POST" enctype="multipart/form-data">
@@ -30,37 +30,60 @@
             <div class="tab-content mt-3" id="languageTabContent">
                 @foreach($activeLanguages as $language)
                     <div class="tab-pane fade show {{ $loop->first ? 'active' : '' }}" id="{{ $language->name }}" role="tabpanel">
-                        <label class="form-label">{{ __('cms.products.product_name') }} ({{ $language->code }})</label>
+                        <label class="form-label">Product Name ({{ $language->code }})</label>
                         <input type="text" name="translations[{{ $language->code }}][name]" class="form-control" value="{{ old('translations.' . $language->code . '.name', $product->getTranslation('name', $language->code)) }}">
-                        <label class="form-label">{{ __('cms.products.description') }} ({{ $language->code }})</label>
+                        <label class="form-label">Description ({{ $language->code }})</label>
                         <textarea name="translations[{{ $language->code }}][description]" class="form-control ck-editor-multi-languages">{{ old('translations.' . $language->code . '.description', $product->getTranslation('description', $language->code)) }}</textarea>
                     </div>
                 @endforeach
             </div>
             
             <div class="row mt-4">
-                <div class="col-md-6">
-                    <label class="form-label">{{ __('cms.products.category') }}</label>
+                <div class="col-md-3">
+                    <label class="form-label">Category</label>
                     <select name="category_id" class="form-control">
                         @foreach($categories as $category)
                             <option value="{{ $category->id }}" {{ $category->id == old('category_id', $product->category_id) ? 'selected' : '' }}>{{ $category->translation->name ?? '—' }}</option>
                         @endforeach
                     </select>
                 </div>
-                <div class="col-md-6">
-                    <label class="form-label">{{ __('cms.products.brand') }}</label>
+                <div class="col-md-2">
+                    <label class="form-label">Brand</label>
                     <select name="brand_id" class="form-control">
-                        <option value="">{{ 'No Brand' }}</option>
+                        <option value="">No Brand</option>
                         @foreach($brands as $brand)
                             <option value="{{ $brand->id }}" {{ $brand->id == old('brand_id', $product->brand_id) ? 'selected' : '' }}>{{ $brand->translation->name ?? '—' }}</option>
                         @endforeach
                     </select>
                 </div>
+                <div class="col-md-2">
+                    <label class="form-label">Shop</label>
+                    <select name="shop_id" class="form-control">
+                        @foreach($shops as $shop)
+                            <option value="{{ $shop->id }}" {{ $shop->id == old('shop_id', $product->shop_id) ? 'selected' : '' }}>{{ $shop->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Vendor</label>
+                    <select name="vendor_id" class="form-control">
+                        @foreach($vendors as $vendor)
+                            <option value="{{ $vendor->id }}" {{ $vendor->id == old('vendor_id', $product->vendor_id) ? 'selected' : '' }}>{{ $vendor->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Status</label>
+                    <select name="status" class="form-control">
+                        <option value="active" {{ old('status', $product->status ? 'active' : 'inactive') == 'active' ? 'selected' : '' }}>Active</option>
+                        <option value="inactive" {{ old('status', $product->status ? 'active' : 'inactive') == 'inactive' ? 'selected' : '' }}>Inactive</option>
+                    </select>
+                </div>
             </div>           
             <div class="mt-3">
-                <label class="form-label">{{ __('cms.products.images') }}</label>
+                <label class="form-label">Images</label>
                 <div class="custom-file">
-                    <label class="btn btn-primary" for="productImages">{{ __('cms.products.choose_file') }}</label>
+                    <label class="btn btn-primary" for="productImages">Choose File</label>
                     <input type="file" name="images[]" class="form-control d-none" id="productImages" multiple accept="image/*" onchange="previewMultipleImages(this)">
                 </div>
 
@@ -77,7 +100,7 @@
                                 <img src="{{ asset('storage/' . $image->image_url) }}" class="img-fluid" style="max-height: 150px;">
                                 <p class="small text-muted">{{ $image->name }}</p>
                                 <button type="button" class="btn btn-danger btn-sm" onclick="removeExistingImage({{ $image->id }})">
-                                    {{ __('cms.products.remove') }}
+                                    Remove
                                 </button>
                             </div>
                         </div>
@@ -85,7 +108,7 @@
                 </div>
             @endif
             <div class="mt-4 text-start">
-                <button type="submit" class="btn btn-primary">{{ __('cms.products.save_product') }}</button>
+                <button type="submit" class="btn btn-primary">Save Product</button>
             </div>
         </form>
     </div>

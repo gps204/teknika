@@ -7,80 +7,130 @@
     <title>{{ config('app.name', 'Laravel') }}</title>
     <link rel="dns-prefetch" href="//fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=Nunito" rel="stylesheet">
-    @if (!App::environment('testing'))
-        @vite(['resources/sass/app.scss'])
-    @endif
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet">    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        .wrapper {
+            display: flex;
+            align-items: stretch;
+        }
+        #sidebar {
+            min-width: 250px;
+            max-width: 250px;
+            background-image: linear-gradient(to bottom, #6d321c, #883e26, #a44a2f, #b94c25, #d8693a);
+            color: #fff;
+            transition: all 0.3s;
+        }
+        #sidebar.active {
+            margin-left: -250px;
+        }
+        #content {
+            flex-grow: 1;
+            transition: all 0.3s;
+            min-height: 100vh;
+        }
+        #sidebar .logo-container {
+            text-align: center;
+            padding: 1rem 0;
+        }
+        #sidebar .logo-container img {
+            max-width: 150px;
+            background-color: #fff;
+            padding: 5px;
+            border-radius: 5px;
+        }
+        #sidebar .nav-link {
+            color: #f1f1f1;
+        }
+        #sidebar .nav-link.active, #sidebar .nav-link:hover {
+            background-color: #d8693a;
+            color: #fff;
+            border-radius: 5px;
+        }
+        #sidebar .logo-container img {
+            background-color: #fff;
+            padding: 5px;
+            border-radius: 5px;
+        }
+        .navbar {
+            background-color: #fff !important;
+            box-shadow: 0 2px 4px rgba(0,0,0,.1);
+        }
+    </style>
     {{-- Script editor WYSIWYG sebaiknya dimuat hanya pada halaman yang membutuhkannya --}}
     @stack('styles')
 </head>
 <body>
-    @include('admin.layouts.sidebar')
-    
-    <!-- Content Area -->
-    <div id="content" class="w-100">
-        <nav class="navbar navbar-expand navbar-light bg-light p-3">
-            <button class="btn btn-dark" id="sidebarToggle"><i class="fas fa-bars"></i></button>
-            <!-- Language Change Dropdown -->
-            <div class="dropdown ms-auto me-3">
-                <button class="btn btn-light dropdown-toggle" data-bs-toggle="dropdown">
-                    <img src="https://flagcdn.com/w40/us.png" width="20">{{ __('cms.languages.english') }}
-                </button>
-                <ul class="dropdown-menu dropdown-menu-end">
-                    <li><a class="dropdown-item language-select {{ app()->getLocale() == 'en' ? 'active' : '' }}" data-lang="en" href="#"><img src="https://flagcdn.com/w40/us.png" width="20">{{ __('cms.languages.english') }}</a></li>
-                    <li><a class="dropdown-item language-select " data-lang="es" href="#"><img src="https://flagcdn.com/w40/es.png" width="20">{{ __('cms.languages.spanish') }}</a></li>
-                    <li><a class="dropdown-item language-select" data-lang="fr" href="#"><img src="https://flagcdn.com/w40/fr.png" width="20">{{ __('cms.languages.french') }}</a></li>
-                    <li><a class="dropdown-item language-select" data-lang="ar" href="#"><img src="https://flagcdn.com/w40/sa.png" width="20">{{ __('cms.languages.arabic') }}</a></li>
-                    <li><a class="dropdown-item language-select" data-lang="de" href="#"><img src="https://flagcdn.com/w40/de.png" width="20">{{ __('cms.languages.german') }}</a></li>
-                    <li><a class="dropdown-item language-select" data-lang="fa" href="#"><img src="https://flagcdn.com/w40/ir.png" width="20">{{ __('cms.languages.persian') }}</a></li>
-                    <li><a class="dropdown-item language-select" data-lang="hi" href="#"><img src="https://flagcdn.com/w40/in.png" width="20">{{ __('cms.languages.hindi') }}</a></li>
-                    <li><a class="dropdown-item language-select" data-lang="id" href="#"><img src="https://flagcdn.com/w40/id.png" width="20">{{ __('cms.languages.indonesian') }}</a></li>
-                    <li><a class="dropdown-item language-select" data-lang="ja" href="#"><img src="https://flagcdn.com/w40/jp.png" width="20">{{ __('cms.languages.japanese') }}</a></li>
-                    <li><a class="dropdown-item language-select" data-lang="ko" href="#"><img src="https://flagcdn.com/w40/kr.png" width="20">{{ __('cms.languages.korean') }}</a></li>
-                    <li><a class="dropdown-item language-select" data-lang="nl" href="#"><img src="https://flagcdn.com/w40/nl.png" width="20">{{ __('cms.languages.dutch') }}</a></li>
-                    <li><a class="dropdown-item language-select" data-lang="pl" href="#"><img src="https://flagcdn.com/w40/pl.png" width="20">{{ __('cms.languages.polish') }}</a></li>
-                    <li><a class="dropdown-item language-select" data-lang="pt" href="#"><img src="https://flagcdn.com/w40/pt.png" width="20"> {{ __('cms.languages.portuguese') }}</a></li>
-                    <li><a class="dropdown-item language-select" data-lang="ru" href="#"><img src="https://flagcdn.com/w40/ru.png" width="20">{{ __('cms.languages.russian') }}</a></li>
-                    <li><a class="dropdown-item language-select" data-lang="th" href="#"><img src="https://flagcdn.com/w40/th.png" width="20">{{ __('cms.languages.thai') }}</a></li>
-                    <li><a class="dropdown-item language-select" data-lang="tr" href="#"><img src="https://flagcdn.com/w40/tr.png" width="20">{{ __('cms.languages.turkish') }}</a></li>
-                    <li><a class="dropdown-item language-select" data-lang="vi" href="#"><img src="https://flagcdn.com/w40/vn.png" width="20">{{ __('cms.languages.vietnamese') }}</a></li>
-                    <li><a class="dropdown-item language-select" data-lang="zh" href="#"><img src="https://flagcdn.com/w40/cn.png" width="20">{{ __('cms.languages.chinese') }} </a></li>                    
-                </ul>
-            </div>
-            <div class="dropdown">
-                <button class="btn btn-light dropdown-toggle" data-bs-toggle="dropdown">
-                    <img src="{{ asset('img/iconprofile.jpg') }}" width="40" class="rounded-circle" alt="Profile">
-                </button>
-                <ul class="dropdown-menu dropdown-menu-end">
-                    <li><a class="dropdown-item" href="#">Profile</a></li>
-                    <li>
-                        <form id="admin-logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
-                            @csrf
-                        </form>
-                        <a class="dropdown-item" href="#" onclick="event.preventDefault(); document.getElementById('admin-logout-form').submit();">
-                            Logout
-                        </a>
-                    </li>
-                </ul>
-            </div>
-        </nav>
-        <div class="container mt-4">
-            @if(session('success'))
-                <div class="alert alert-success alert-dismissible fade show" role="alert">
-                    {{ session('success') }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    <div class="wrapper">
+        @include('admin.layouts.sidebar')
+        
+        <!-- Content Area -->
+        <div id="content">
+            <nav class="navbar navbar-expand navbar-light bg-light p-3">
+                <button class="btn btn-dark" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+                <!-- Language Change Dropdown -->
+                <div class="dropdown ms-auto me-3">
+                    <button class="btn btn-light dropdown-toggle" data-bs-toggle="dropdown">
+                        <img src="https://flagcdn.com/w40/us.png" width="20">English
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item language-select {{ app()->getLocale() == 'en' ? 'active' : '' }}" data-lang="en" href="#"><img src="https://flagcdn.com/w40/us.png" width="20">English</a></li>
+                        <li><a class="dropdown-item language-select " data-lang="es" href="#"><img src="https://flagcdn.com/w40/es.png" width="20">Spanish</a></li>
+                        <li><a class="dropdown-item language-select" data-lang="fr" href="#"><img src="https://flagcdn.com/w40/fr.png" width="20">French</a></li>
+                        <li><a class="dropdown-item language-select" data-lang="ar" href="#"><img src="https://flagcdn.com/w40/sa.png" width="20">Arabic</a></li>
+                        <li><a class="dropdown-item language-select" data-lang="de" href="#"><img src="https://flagcdn.com/w40/de.png" width="20">German</a></li>
+                        <li><a class="dropdown-item language-select" data-lang="fa" href="#"><img src="https://flagcdn.com/w40/ir.png" width="20">Persian</a></li>
+                        <li><a class="dropdown-item language-select" data-lang="hi" href="#"><img src="https://flagcdn.com/w40/in.png" width="20">Hindi</a></li>
+                        <li><a class="dropdown-item language-select" data-lang="id" href="#"><img src="https://flagcdn.com/w40/id.png" width="20">Indonesian</a></li>
+                        <li><a class="dropdown-item language-select" data-lang="ja" href="#"><img src="https://flagcdn.com/w40/jp.png" width="20">Japanese</a></li>
+                        <li><a class="dropdown-item language-select" data-lang="ko" href="#"><img src="https://flagcdn.com/w40/kr.png" width="20">Korean</a></li>
+                        <li><a class="dropdown-item language-select" data-lang="nl" href="#"><img src="https://flagcdn.com/w40/nl.png" width="20">Dutch</a></li>
+                        <li><a class="dropdown-item language-select" data-lang="pl" href="#"><img src="https://flagcdn.com/w40/pl.png" width="20">Polish</a></li>
+                        <li><a class="dropdown-item language-select" data-lang="pt" href="#"><img src="https://flagcdn.com/w40/pt.png" width="20"> Portuguese</a></li>
+                        <li><a class="dropdown-item language-select" data-lang="ru" href="#"><img src="https://flagcdn.com/w40/ru.png" width="20">Russian</a></li>
+                        <li><a class="dropdown-item language-select" data-lang="th" href="#"><img src="https://flagcdn.com/w40/th.png" width="20">Thai</a></li>
+                        <li><a class="dropdown-item language-select" data-lang="tr" href="#"><img src="https://flagcdn.com/w40/tr.png" width="20">Turkish</a></li>
+                        <li><a class="dropdown-item language-select" data-lang="vi" href="#"><img src="https://flagcdn.com/w40/vn.png" width="20">Vietnamese</a></li>
+                        <li><a class="dropdown-item language-select" data-lang="zh" href="#"><img src="https://flagcdn.com/w40/cn.png" width="20">Chinese </a></li>                    
+                    </ul>
                 </div>
-            @endif
-            @if(session('error'))
-                <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                    {{ session('error') }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                <div class="dropdown">
+                    <button class="btn btn-light dropdown-toggle" data-bs-toggle="dropdown">
+                        <img src="{{ asset('img/iconprofile.jpg') }}" width="40" class="rounded-circle" alt="Profile">
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#">Profile</a></li>
+                        <li>
+                            <form id="admin-logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+                                @csrf
+                            </form>
+                            <a class="dropdown-item" href="#" onclick="event.preventDefault(); document.getElementById('admin-logout-form').submit();">
+                                Logout
+                            </a>
+                        </li>
+                    </ul>
                 </div>
-            @endif
-            @yield('content')
+            </nav>
+            <div class="container mt-4">
+                @if(session('success'))
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        {{ session('success') }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                @endif
+                @if(session('error'))
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        {{ session('error') }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                @endif
+                @yield('content')
+            </div>
         </div>
     </div>
 
@@ -89,20 +139,22 @@
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="languageChangeModalLabel">{{ __('cms.languages.change_language') }}</h5>
+                    <h5 class="modal-title" id="languageChangeModalLabel">Change Language</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    {{ __('cms.languages.confirm_language_change') }}
+                    Are you sure you want to change the language?
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ __('cms.languages.cancel') }}</button>
-                    <button type="button" id="confirmChange" class="btn btn-primary">{{ __('cms.languages.yes_change') }}</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" id="confirmChange" class="btn btn-primary">Yes, Change</button>
                 </div>
             </div>
         </div>
     </div>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         // Setup CSRF token untuk semua permintaan AJAX
@@ -114,9 +166,7 @@
             });
         });
     </script>
-    @if (!App::environment('testing'))
-        @vite(['resources/js/app.js'])
-    @endif
+
     <script>
         document.addEventListener("DOMContentLoaded", function () {
             const searchInput = document.getElementById("searchInput");
@@ -160,6 +210,37 @@
     </script>
     <!-- Toastr JS -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script>
+    $(document).ready(function() {
+        // Sidebar Toggle
+        $('#sidebarToggle').on('click', function() {
+            $('#sidebar').toggleClass('active');
+        });
+
+        // Language Change
+        let selectedLang;
+        $('.language-select').on('click', function(e) {
+            e.preventDefault();
+            selectedLang = $(this).data('lang');
+            $('#languageChangeModal').modal('show');
+        });
+
+        $('#confirmChange').on('click', function() {
+            $.ajax({
+                url: '{{ route("admin.change-language") }}',
+                type: 'POST',
+                data: {
+                    lang: selectedLang
+                },
+                success: function(response) {
+                    if(response.success) {
+                        window.location.reload();
+                    }
+                }
+            });
+        });
+    });
+    </script>
     @stack('scripts')
 </body>
 </html>

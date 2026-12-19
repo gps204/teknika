@@ -9,7 +9,7 @@
 
         <div class="card mt-4">
             <div class="card-header card-header-bg text-white">
-                <h6 class="d-flex align-items-center mb-0 dt-heading">{{ __('cms.banners.all_banners') }}</h6>
+                <h6 class="d-flex align-items-center mb-0 dt-heading">All Banners</h6>
             </div>
         </div>
         <div class="card mt-4">
@@ -17,11 +17,11 @@
                 <table id="banners-table" class="table table-bordered">
                     <thead>
                         <tr>
-                            <th>{{ __('cms.banners.id') }}</th>
-                            <th>{{ __('cms.banners.banner_type') }}</th>
-                            <th>{{ __('cms.banners.image') }}</th>
-                            <th>{{ __('cms.banners.status') }}</th> 
-                            <th>{{ __('cms.banners.actions') }}</th>
+                            <th>ID</th>
+                            <th>Banner Type</th>
+                            <th>Image</th>
+                            <th>Status</th> 
+                            <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -35,13 +35,13 @@
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="deleteBannerModalLabel">{{ __('cms.banners.massage_confirm') }}</h5>
+                    <h5 class="modal-title" id="deleteBannerModalLabel">Confirm Deletion</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-body"> {{ __('cms.banners.confirm_delete') }}</div>
+                <div class="modal-body"> Are you sure you want to delete this banner?</div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ __('cms.banners.massage_cancel') }}</button>
-                    <button type="button" class="btn btn-danger" id="confirmDeleteBanner">{{ __('cms.banners.massage_delete') }}</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-danger" id="confirmDeleteBanner">Delete</button>
                 </div>
             </div>
         </div>
@@ -50,13 +50,10 @@
 
 @section('js')
 <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
-@php
-    $datatableLang = __('cms.datatables');
-@endphp
 
 @if (session('success'))
 <script>
-    toastr.success("{{ session('success') }}", "{{ __('cms.banners.success') }}", {
+    toastr.success("{{ session('success') }}", "Success", {
         closeButton: true,
         progressBar: true,
         positionClass: "toast-top-right",
@@ -107,8 +104,7 @@
                 }
             ],
 
-            pageLength: 10,
-            language: @json($datatableLang) 
+            pageLength: 10
         });
 
         $(document).on('change', '.toggle-status', function() {
@@ -196,5 +192,3 @@
 
     </script>
 @endsection
-
-

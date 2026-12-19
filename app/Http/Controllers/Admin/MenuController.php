@@ -25,17 +25,16 @@ class MenuController extends Controller
 
     public function getData(Request $request)
     {
-        $menus = $this->menuService->getAllMenus();
+        $data = Menu::latest()->get();
 
-        return DataTables::of($menus)
-            ->addColumn('action', function ($menu) {
-                return '<a href="'.route('admin.menus.edit', $menu->id).'" class="btn btn-sm btn-primary">Edit</a>
-                        <a href="'.route('admin.menus.destroy', $menu->id).'" class="btn btn-sm btn-danger" 
-                        onclick="event.preventDefault(); document.getElementById(\'delete-form-'.$menu->id.'\').submit();">Delete</a>
-                        <form id="delete-form-'.$menu->id.'" action="'.route('admin.menus.destroy', $menu->id).'" method="POST" style="display: none;">
-                            '.csrf_field().'
-                            '.method_field('DELETE').'
-                        </form>';
+        return DataTables::of($data)
+            ->addIndexColumn()
+            ->addColumn('action', function ($row) {
+                $editUrl = route('admin.menus.edit', $row->id);
+                $deleteUrl = route('admin.menus.destroy', '___id___'); // Placeholder
+                $btn = '<a href="' . $editUrl . '" class="btn btn-primary btn-sm me-1">Edit</a>';
+                $btn .= '<button class="btn btn-danger btn-sm delete-btn" data-id="' . $row->id . '">Delete</button>';
+                return $btn;
             })
             ->rawColumns(['action'])
             ->make(true);
@@ -61,7 +60,7 @@ class MenuController extends Controller
         ]);
 
         return redirect()->route('admin.menus.items.create', ['menu' => $menu->id])
-            ->with('success', __('cms.menus.created'));
+            ->with('success', 'Menu created successfully. You can now add items to it.');
 
     }
 
@@ -82,7 +81,7 @@ class MenuController extends Controller
             'title' => $request->input('title'),
         ]);
 
-        return redirect()->route('admin.menus.index')->with('success', __('cms.menus.updated'));
+        return redirect()->route('admin.menus.index')->with('success', 'Menu updated successfully.');
     }
 
     public function destroy($id)
@@ -93,7 +92,7 @@ class MenuController extends Controller
 
             return response()->json([
                 'success' => true,
-                'message' => __('cms.menus.deleted'),
+                'message' => 'Menu deleted successfully.',
             ]);
         } catch (\Exception $e) {
             \Log::error('Error deleting menu: '.$e->getMessage());

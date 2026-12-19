@@ -9,22 +9,22 @@
 @section('content')
 <div class="card mt-4">
     <div class="card-header  card-header-bg text-white">
-        <h6 class="d-flex align-items-center mb-0 dt-heading">{{ __('cms.menu_items.heading') }}</h6>
+        <h6 class="d-flex align-items-center mb-0 dt-heading">Menu Items</h6>
     </div>
     <div class="card-body">
         <!-- Add Menu Item Button (aligned to the right) -->
         <div class="d-flex justify-content-end mb-3">
-            <a href="{{ route('admin.menus.items.create', $menu->id) }}" class="btn btn-primary mt-2">{{ __('cms.menu_items.add_new') }}</a>
+            <a href="{{ route('admin.menus.items.create', $menu->id) }}" class="btn btn-primary mt-2">Add New</a>
         </div>
 
         <!-- Menu Items Table -->
         <table id="menu-items-table" class="table">
             <thead>
                 <tr>
-                    <th>{{ __('cms.menu_items.id') }}</th>
-                    <th>{{ __('cms.menu_items.slug') }}</th>
-                    <th>{{ __('cms.menu_items.order_number') }}</th>
-                    <th>{{ __('cms.menu_items.actions') }}</th>
+                    <th>ID</th>
+                    <th>Slug</th>
+                    <th>Order Number</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
         </table>
@@ -35,13 +35,13 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="deleteMenuItemModalLabel">{{ __('cms.menu_items.massage_confirm') }}</h5>
+                <h5 class="modal-title" id="deleteMenuItemModalLabel">Are you sure?</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body">  {{ __('cms.menu_items.confirm_delete') }}</div>
+            <div class="modal-body">You won't be able to revert this!</div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ __('cms.menu_items.massage_cancel') }}</button>
-                <button type="button" class="btn btn-danger" id="confirmDeleteMenuItem">{{ __('cms.menu_items.massage_delete') }}</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteMenuItem">Yes, delete it!</button>
             </div>
         </div>
     </div>
@@ -55,14 +55,14 @@
 <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 @php
-    $datatableLang = __('cms.datatables'); // Optional translation for DataTables
+    $datatableLang = []; // Optional translation for DataTables
 @endphp
 
 
 
 @if (session('success'))
 <script>
-    toastr.success("{{ session('success') }}", "{{ __('cms.menu_items.success') }}", {
+    toastr.success("{{ session('success') }}", "Success", {
         closeButton: true,
         progressBar: true,
         positionClass: "toast-top-right",

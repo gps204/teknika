@@ -8,7 +8,7 @@ class MenuRepository implements MenuRepositoryInterface
 {
     public function all()
     {
-        return Menu::all();
+        return Menu::query();
     }
 
     public function find($id)

@@ -18,25 +18,25 @@
         text-decoration: none;
     }
     .blog-card .card-title a:hover {
-        color: #3e71a8 !important;
+        color: #b94c25 !important;
     }
     .pagination .page-link {
-        color: #3e71a8;
+        color: #b94c25;
     }
     .pagination .page-item.active .page-link {
-        background-color: #3e71a8;
-        border-color: #3e71a8;
+        background-color: #b94c25;
+        border-color: #b94c25;
     }
 </style>
 @endsection
 
 @section('content')
-<section class="blog-list-section py-5">
+<section class="blog-list-section py-5" style="background-color: #f8f9fa;">
     <div class="container">
         <div class="row">
             <div class="col-lg-12 text-center mb-5">
-                <h1 class="display-4 fw-bold" style="color: #3e71a8;">Blog Kami</h1>
-                <p class="lead text-muted">Wawasan terbaru, berita, dan artikel dari tim kami.</p>
+                <h1 class="display-4 fw-bold" style="color: #b94c25;">Blog & Artikel</h1>
+                <p class="lead text-muted">Tips, panduan, dan wawasan seputar dunia pengelasan dan konstruksi besi.</p>
             </div>
         </div>
 
@@ -51,7 +51,7 @@
                             <h5 class="card-title"><a href="{{ route('blog.show', $blog->slug) }}" class="text-dark">{{ $blog->title }}</a></h5>
                             <p class="card-text text-muted small mb-3">Oleh {{ optional($blog->user)->name ?? 'Admin' }} | {{ $blog->created_at->format('d M Y') }}</p>
                             <p class="card-text flex-grow-1">{{ Str::limit(strip_tags($blog->content), 120) }}</p>
-                            <a href="{{ route('blog.show', $blog->slug) }}" class="btn btn-outline-primary btn-sm align-self-start mt-auto">Baca Selengkapnya</a>
+                            <a href="{{ route('blog.show', $blog->slug) }}" class="btn btn-outline-primary btn-sm align-self-start mt-auto" style="color: #b94c25; border-color: #b94c25;">Baca Selengkapnya</a>
                         </div>
                     </div>
                 </div>

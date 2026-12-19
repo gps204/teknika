@@ -30,9 +30,7 @@ class Brand extends Model
      */
     public function translation()
     {
-        $languageCode = app()->getLocale();
-        return $this->hasOne(BrandTranslation::class)->where('language_code', $languageCode)
-            ->withDefault(fn () => new BrandTranslation(['name' => $this->slug]));
+        return $this->hasOne(BrandTranslation::class)->where('language_code', app()->getLocale());
     }
 
     /**

@@ -1,6 +1,6 @@
 @extends('admin.layouts.admin')
 
-@section('title', __('cms.products.title_manage'))
+@section('title', 'Manage Products')
 
 @section('css')
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css">
@@ -13,19 +13,19 @@
         <div class="col-12">
             <div class="card">
                 <div class="card-header">
-                    <h3 class="card-title">@lang('cms.products.title_manage')</h3>
-                    <a href="{{ route('admin.products.create') }}" class="btn btn-success btn-sm float-end">@lang('cms.sidebar.products.add_new')</a>
+                    <h3 class="card-title">Manage Products</h3>
+                    <a href="{{ route('admin.products.create') }}" class="btn btn-success btn-sm float-end">Add New</a>
                 </div>
                 <div class="card-body">
                     <table id="products-table" class="table table-bordered table-hover">
                         <thead>
                             <tr>
                                 <th>ID</th>
-                                <th>@lang('cms.products.name')</th>
-                                <th>@lang('cms.products.category')</th>
-                                <th>@lang('cms.products.brand')</th>
-                                <th>@lang('cms.products.status')</th>
-                                <th>@lang('cms.products.action')</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Brand</th>
+                                <th>Status</th>
+                                <th>Action</th>
                             </tr>
                         </thead>
                         <tbody>

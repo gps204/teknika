@@ -7,14 +7,14 @@
     <section class="products-home py-5 mb-5 main-shop">
     <div class="container">
         <div class="text-center mb-5">
-            <h1 class="display-4 fw-bold" style="color: #3e71a8;">Semua Produk</h1>
-            <p class="lead text-muted">Temukan koleksi peralatan medis berkualitas tinggi untuk kebutuhan fasilitas kesehatan Anda.</p>
+            <h1 class="display-4 fw-bold" style="color: #b94c25;">Produk Kami</h1>
+            <p class="lead text-muted">Jelajahi berbagai produk konstruksi besi dan hasil fabrikasi logam berkualitas dari Teknika Las.</p>
         </div>
 
         <div class="row">
             <aside class="col-md-3 d-none d-lg-inline">
                 <div class="sidebar" id="filterSidebar">
-                    <h5 class="mb-3">BRANDS</h5>
+                    <h5 class="mb-3 fw-bold" style="color: #b94c25;">MEREK</h5>
                     @foreach($brands as $brand)
                     <div class="form-check mb-3">
                         <input class="form-check-input filter-input" type="checkbox" name="brand[]" value="{{ $brand->id }}">
@@ -23,7 +23,7 @@
                     </div>
                     @endforeach
 
-                    <h5 class="mb-3">CATEGORIES</h5>
+                    <h5 class="mb-3 fw-bold" style="color: #b94c25;">KATEGORI</h5>
                     @foreach($categories as $category)
                     <div class="form-check mb-3">
                         <input class="form-check-input filter-input" type="checkbox" name="category[]" value="{{ $category->id }}">

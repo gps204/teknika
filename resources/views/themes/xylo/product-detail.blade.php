@@ -28,7 +28,7 @@
                 <div class="product-slider">
                     @foreach ($product->images as $image)
                         <div>
-                            <img src="{{ Storage::url($image['image_url']) }}" alt="{{ $image['name'] }}" style="width: 100%; height: auto;" />
+                            <img src="{{ Storage::disk('uploads')->url($image['image_url']) }}" alt="{{ $image['name'] }}" style="width: 100%; height: auto;" />
                         </div>
                     @endforeach
                 </div>
@@ -48,7 +48,7 @@
                     $productName = $product->translation->name;
                     $message = "Halo, saya tertarik untuk meminta penawaran untuk produk: " . $productName . ".";
                     // Nomor WhatsApp bisa diambil dari pengaturan situs jika ada
-                    $whatsappNumber = '+628895530184';
+                    $whatsappNumber = '6281391404595';
                     $whatsappUrl = "https://api.whatsapp.com/send/?phone=" . preg_replace('/[^0-9]/', '', $whatsappNumber) . "&text=" . urlencode($message) . "&type=phone_number&app_absent=0";
                 @endphp
                 <div class="cart-actions mt-4">

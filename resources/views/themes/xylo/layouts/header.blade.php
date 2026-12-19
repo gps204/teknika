@@ -4,19 +4,19 @@
             <!-- Mobile Logo (Centered) -->
             <div class="col-12 d-md-none d-flex justify-content-center">
                 <a href="{{ route('xylo.home') }}" class="navbar-brand d-flex align-items-center">
-                    <img src="{{ asset('img/logoams.png') }}" width="50" alt="Logo" />
+                    <img src="{{ asset('img/logoteknika.png') }}" width="50" alt="Logo" />
                 </a>
             </div>
 
             <!-- Desktop Navbar (Logo, Menu, Button with balanced spacing) -->
-            <div class="col-12 d-none d-md-flex justify-content-between align-items-center">
+            <div class="col-12 d-none d-md-flex align-items-center position-relative">
                 <!-- Logo -->
                 <a href="{{ route('xylo.home') }}" class="navbar-brand d-flex align-items-center">
-                    <img src="{{ asset('img/logoams.png') }}" width="60" alt="Logo" />
+                    <img src="{{ asset('img/logoteknika.png') }}" width="60" alt="Logo" />
                 </a>
 
                 <!-- Menu -->
-                <nav>
+                <nav class="position-absolute top-50 start-50 translate-middle">
                     <ul class="nav">
                         @php
                             // Define the static menu items and their routes/titles
@@ -36,11 +36,6 @@
                         @endforeach
                     </ul>
                 </nav>
-
-                <!-- Tombol Tokopedia -->
-                <a href="https://tokopedia.link/prtjHo63DVb" class="btn btn-success" target="_blank" rel="noopener noreferrer">
-                    Tokopedia
-                </a>
             </div>
         </div>
     </div>

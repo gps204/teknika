@@ -1,6 +1,6 @@
 @extends('admin.layouts.admin')
 
-@section('title', __('cms.categories.heading'))
+@section('title', 'Categories')
 
 @section('content')
 <div class="container-fluid">
@@ -8,10 +8,10 @@
         <div class="col-12">
             <div class="card">
                 <div class="card-header">
-                    <h3 class="card-title">{{ __('cms.categories.heading') }}</h3>
+                    <h3 class="card-title">Categories</h3>
                     <div class="card-tools">
                         <a href="{{ route('admin.categories.create') }}" class="btn btn-success btn-sm">
-                            <i class="fas fa-plus"></i> {{ __('cms.categories.add_new') }}
+                            <i class="fas fa-plus"></i> Add New
                         </a>
                     </div>
                 </div>
@@ -20,9 +20,9 @@
                         <thead>
                             <tr>
                                 <th>#</th>
-                                <th>{{ __('cms.categories.name') }}</th>
-                                <th>{{ __('cms.categories.status') }}</th>
-                                <th>{{ __('cms.categories.action') }}</th>
+                                <th>Name</th>
+                                <th>Status</th>
+                                <th>Action</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -91,14 +91,14 @@ $(function () {
         var url = $(this).data('url');
 
         Swal.fire({
-            title: '{{ __("cms.categories.message_confirm") }}',
-            text: '{{ __("cms.categories.confirm_delete") }}',
+            title: 'Konfirmasi Penghapusan',
+            text: 'Apakah Anda yakin ingin menghapus kategori ini?',
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#d33',
             cancelButtonColor: '#3085d6',
-            confirmButtonText: '{{ __("cms.categories.message_delete") }}',
-            cancelButtonText: '{{ __("cms.categories.message_cancel") }}'
+            confirmButtonText: 'Hapus',
+            cancelButtonText: 'Batal'
         }).then((result) => {
             if (result.isConfirmed) {
                 $.ajax({
@@ -107,7 +107,7 @@ $(function () {
                     data: { _token: '{{ csrf_token() }}' },
                     success: (response) => {
                         if (response.success) {
-                            Swal.fire('{{ __("cms.success") }}', response.message, 'success');
+                            Swal.fire('Success', response.message, 'success');
                             table.ajax.reload();
                         }
                     },

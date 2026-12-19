@@ -35,10 +35,6 @@
 @endsection
 
 @section('js')
-@php
-    $datatableLang = __('cms.datatables'); // Load the datatables translation if needed
-@endphp
-
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
 
@@ -61,8 +57,7 @@
                 { data: 'total_price', name: 'total_price' },
                 { data: 'action', name: 'action', orderable: false, searchable: false }
             ],
-            pageLength: 10,
-            language: @json($datatableLang) // Optional: datatables language translations if any
+            pageLength: 10
         });
     });
 </script>

@@ -405,7 +405,7 @@ header form  input[type="submit"]{
 
 /* === Footer Styling === */
 .footer-area {
-    background-color: #3e71a8 !important; /* Warna biru tema yang lebih gelap */
+    background-color: #b94c25 !important; /* Warna oranye tema */
     padding: 60px 0 30px;
     color: #e0e0e0; /* Warna teks lebih terang untuk background gelap */
     border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -514,13 +514,13 @@ header form  input[type="submit"]{
 .service-section .service-card i {
     font-size: 2.5rem; /* Ukuran ikon diperkecil dari 3x */
     margin-bottom: 1rem !important;
-    color: #3e71a8 !important;
+    color: #b94c25 !important;
 }
 
 .service-section .service-card h3 {
     font-size: 1.25rem; /* Ukuran judul diperkecil */
     font-weight: 600;
-    color: #3e71a8 !important;
+    color: #b94c25 !important;
     margin-bottom: 0.75rem;
 }
 

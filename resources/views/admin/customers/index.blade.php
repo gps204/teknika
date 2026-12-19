@@ -72,7 +72,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 
 @php
-    $datatableLang = __('cms.datatables'); // Get translation array for DataTables
+    $datatableLang = []; // Get translation array for DataTables
 @endphp
 
 @if (session('success'))

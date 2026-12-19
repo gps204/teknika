@@ -10,7 +10,7 @@
 <div class="container">
     <div class="card mt-4">
         <div class="card-header card-header-bg text-white d-flex justify-content-between align-items-center">
-            <h6>{{ __('cms.vendors.title_list') }}</h6>
+            <h6>Vendor List</h6>
         </div>
     </div>
 
@@ -23,12 +23,12 @@
             <table id="vendors-table" class="table table-striped">
                 <thead>
                     <tr>
-                        <th>{{ __('cms.vendors.id') }}</th>
-                        <th>{{ __('cms.vendors.name') }}</th>
-                        <th>{{ __('cms.vendors.email') }}</th>
-                        <th>{{ __('cms.vendors.phone') }}</th>
-                        <th>{{ __('cms.vendors.status') }}</th>
-                        <th>{{ __('cms.vendors.actions') }}</th>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Status</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody></tbody>
@@ -42,13 +42,13 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{ __('cms.vendors.modal_confirm_delete_title') }}</h5>
+                <h5 class="modal-title">Confirm Delete</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body">{{ __('cms.vendors.modal_confirm_delete_body') }}</div>
+            <div class="modal-body">Are you sure you want to delete this vendor?</div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ __('cms.vendors.cancel') }}</button>
-                <button type="button" class="btn btn-danger" id="confirmDeleteVendor">{{ __('cms.vendors.delete') }}</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteVendor">Delete</button>
             </div>
         </div>
     </div>
@@ -60,13 +60,9 @@
 <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 
-@php
-    $datatableLang = __('cms.datatables'); 
-@endphp
-
 @if (session('success'))
 <script>
-    toastr.success("{{ session('success') }}", "{{ __('cms.vendors.success') }}", {
+    toastr.success("{{ session('success') }}", "Success", {
         closeButton: true,
         progressBar: true,
         positionClass: "toast-top-right",
@@ -80,7 +76,6 @@ $(document).ready(function() {
     var vendorsTable = $('#vendors-table').DataTable({
         processing: true,
         serverSide: true,
-        language: @json($datatableLang),
         ajax: {
             url: "{{ route('admin.vendors.data') }}",
             type: "GET"
@@ -95,8 +90,8 @@ $(document).ready(function() {
                 name: 'status',
                 render: function(data) {
                     return data === 'active' 
-                        ? '<span class="badge bg-success">{{ __('cms.vendors.active') }}</span>' 
-                        : '<span class="badge bg-danger">{{ __('cms.vendors.Inactive') }}Inactive</span>';
+                        ? '<span class="badge bg-success">Active</span>' 
+                        : '<span class="badge bg-danger">Inactive</span>';
                 }
             },
             {
@@ -124,7 +119,7 @@ $(document).ready(function() {
             data: { _token: "{{ csrf_token() }}" },
             success: function(response) {
                 $('#vendors-table').DataTable().ajax.reload();
-                toastr.error(response.message, "{{ __('cms.vendors.success') }}", {
+                toastr.error(response.message, "Success", {
                     closeButton: true,
                     progressBar: true,
                     positionClass: "toast-top-right",
@@ -134,7 +129,7 @@ $(document).ready(function() {
                 vendorToDeleteId = null;
             },
             error: function() {
-                toastr.error("{{ __('cms.vendors.error_delete') }}", "{{ __('cms.vendors.error') }}", {
+                toastr.error("Error deleting vendor.", "Error", {
                     closeButton: true,
                     progressBar: true,
                     positionClass: "toast-top-right",
@@ -150,4 +145,3 @@ $(document).ready(function() {
 });
 </script>
 @endsection
-

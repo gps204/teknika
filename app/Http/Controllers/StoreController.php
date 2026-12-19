@@ -24,9 +24,7 @@ class StoreController extends Controller
             ->take(10)
             ->get();
 
-        $products = Product::where('status', 1)
-            ->with(['translation', 'thumbnail', 'primaryVariant'])
-            ->withCount('reviews')
+        $products = Product::with(['translation', 'images'])
             ->orderBy('id', 'desc')
             ->take(10)
             ->get();

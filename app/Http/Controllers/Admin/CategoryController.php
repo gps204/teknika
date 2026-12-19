@@ -78,12 +78,12 @@ class CategoryController extends Controller
             }
 
             DB::commit();
-            return redirect()->route('admin.categories.index')->with('success', __('cms.categories.created'));
+            return redirect()->route('admin.categories.index')->with('success', 'Category created successfully.');
 
         } catch (\Throwable $e) {
             DB::rollBack();
             Log::error('Failed to create category: '.$e->getMessage() . ' in ' . $e->getFile() . ' on line ' . $e->getLine());
-            return redirect()->back()->with('error', __('cms.categories.error_create'))->withInput();
+            return redirect()->back()->with('error', 'Failed to create category.')->withInput();
         }
     }
 
@@ -145,12 +145,12 @@ class CategoryController extends Controller
             }
 
             DB::commit();
-            return redirect()->route('admin.categories.index')->with('success', __('cms.categories.updated'));
+            return redirect()->route('admin.categories.index')->with('success', 'Category updated successfully.');
 
         } catch (\Throwable $e) {
             DB::rollBack();
             Log::error('Failed to update category: '.$e->getMessage() . ' in ' . $e->getFile() . ' on line ' . $e->getLine());
-            return redirect()->back()->with('error', __('cms.categories.error_update'))->withInput();
+            return redirect()->back()->with('error', 'Failed to update category.')->withInput();
         }
     }
 
@@ -174,12 +174,12 @@ class CategoryController extends Controller
             DB::commit();
 
             // Respon untuk panggilan AJAX dari DataTables
-            return response()->json(['success' => true, 'message' => __('cms.categories.deleted')]);
+            return response()->json(['success' => true, 'message' => 'Category deleted successfully.']);
 
         } catch (\Throwable $e) {
             DB::rollBack();
             Log::error('Failed to delete category: '.$e->getMessage() . ' in ' . $e->getFile() . ' on line ' . $e->getLine());
-            return response()->json(['success' => false, 'message' => __('cms.categories.error_delete')], 500);
+            return response()->json(['success' => false, 'message' => 'Failed to delete category.'], 500);
         }
     }
 

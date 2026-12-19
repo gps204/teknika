@@ -4,7 +4,7 @@
 <div class="container mt-4">
     <div class="card">
         <div class="card-header bg-primary text-white">
-            <h6>{{ __('cms.blogs.title_create') }}</h6>
+            <h6>Create New Blog Post</h6>
         </div>
         <div class="card-body">
             <form action="{{ route('admin.blogs.store') }}" method="POST" enctype="multipart/form-data">

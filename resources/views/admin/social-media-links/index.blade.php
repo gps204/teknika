@@ -1,13 +1,13 @@
 @extends('admin.layouts.admin')
 
-@section('title', __('cms.social_media_links.list'))
+@section('title', 'Social Media Links')
 
 @section('content')
 <div class="container-fluid">
     <div class="d-sm-flex align-items-center justify-content-between mb-4">
-        <h1 class="h3 mb-0 text-gray-800">{{ __('cms.social_media_links.list') }}</h1>
+        <h1 class="h3 mb-0 text-gray-800">Social Media Links</h1>
         <a href="{{ route('admin.social-media-links.create') }}" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm">
-            <i class="fas fa-plus fa-sm text-white-50"></i> {{ __('cms.social_media_links.add_new') }}
+            <i class="fas fa-plus fa-sm text-white-50"></i> Add New
         </a>
     </div>
 
@@ -17,11 +17,11 @@
                 <table class="table table-bordered" id="social-links-table" width="100%" cellspacing="0">
                     <thead>
                         <tr>
-                            <th>{{ __('cms.social_media_links.id') }}</th>
-                            <th>{{ __('cms.social_media_links.platform') }}</th>
-                            <th>{{ __('cms.social_media_links.link') }}</th>
-                            <th>{{ __('cms.social_media_links.status') }}</th>
-                            <th>{{ __('cms.social_media_links.action') }}</th>
+                            <th>ID</th>
+                            <th>Platform</th>
+                            <th>Link</th>
+                            <th>Status</th>
+                            <th>Action</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -71,7 +71,7 @@ $(function () {
                 }
             },
             error: function() {
-                toastr.error('Gagal memperbarui status.');
+                toastr.error('Failed to update status.');
             }
         });
     });
@@ -82,14 +82,14 @@ $(function () {
         var url = $(this).data('url');
 
         Swal.fire({
-            title: '{{ __("cms.social_media_links.massage_confirm") }}',
-            text: '{{ __("cms.social_media_links.confirm_delete") }}',
+            title: 'Are you sure?',
+            text: "You won't be able to revert this!",
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#3085d6',
             cancelButtonColor: '#d33',
-            confirmButtonText: '{{ __("cms.social_media_links.massage_delete") }}',
-            cancelButtonText: '{{ __("cms.social_media_links.massage_cancel") }}'
+            confirmButtonText: 'Yes, delete it!',
+            cancelButtonText: 'Cancel'
         }).then((result) => {
             if (result.isConfirmed) {
                 $.ajax({
@@ -101,7 +101,7 @@ $(function () {
                     success: function(response) {
                         if(response.success) {
                             Swal.fire(
-                                '{{ __("cms.social_media_links.success") }}!',
+                                'Deleted!',
                                 response.message,
                                 'success'
                             );
@@ -111,7 +111,7 @@ $(function () {
                     error: function() {
                         Swal.fire(
                             'Error!',
-                            'Gagal menghapus data.',
+                            'Failed to delete data.',
                             'error'
                         );
                     }

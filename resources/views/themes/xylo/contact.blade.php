@@ -12,7 +12,7 @@
         box-shadow: 0 4px 12px rgba(0,0,0,0.08);
     }
     .contact-info-container {
-        background-color: #3e71a8;
+        background-color: #b94c25;
         color: #fff;
         padding: 40px;
         border-radius: 8px;
@@ -29,14 +29,14 @@
 <section class="contact-form-section py-5">
     <div class="container">
         <div class="text-center mb-5">
-            <h1 class="display-4 fw-bold" style="color: #3e71a8;">Hubungi Kami</h1>
-            <p class="lead text-muted">Punya pertanyaan atau butuh informasi lebih lanjut? Jangan ragu untuk menghubungi kami.</p>
+            <h1 class="display-4 fw-bold" style="color: #b94c25;">Hubungi Kami</h1>
+            <p class="lead text-muted">Siap memulai proyek Anda? Kirim pesan atau kunjungi kami untuk konsultasi gratis.</p>
         </div>
 
         <div class="row">
             <div class="col-lg-7 mb-4 mb-lg-0">
                 <div class="contact-form-container">
-                    <h3 class="mb-4" style="color: #3e71a8;">Kirim Pesan</h3>
+                    <h3 class="mb-4" style="color: #b94c25;">Kirim Pesan</h3>
 
                     @if(session('success'))
                         <div class="alert alert-success" role="alert">
@@ -80,20 +80,21 @@
                             <label for="message" class="form-label">Pesan Anda</label>
                             <textarea class="form-control" id="message" name="message" rows="5" required>{{ old('message') }}</textarea>
                         </div>
-                        <button type="submit" class="btn btn-primary px-4" style="background-color: #3e71a8; border-color: #3e71a8;">Kirim Pesan</button>
+                        <button type="submit" class="btn btn-primary px-4" style="background-color: #b94c25; border-color: #b94c25;">Kirim Pesan</button>
                     </form>
                 </div>
             </div>
             <div class="col-lg-5">
                 <div class="contact-info-container">
                     <h3 class="mb-4">Informasi Kontak</h3>
-                    <p class="d-flex mb-3"><i class="fa fa-map-marker-alt fa-lg pt-1"></i> <span>Jl.Nusantara IX, Blok HK Perum.BDB 2 No.03 Sukahati, Kec. Cibinong, Kabupaten Bogor Jawa Barat 16913, Indonesia</span></p>
-                    <p class="d-flex mb-3"><i class="fa fa-phone-alt fa-lg pt-1"></i> <span>+62816717942 / +628895530184</span></p>
-                    <p class="d-flex mb-3"><i class="fa fa-envelope fa-lg pt-1"></i> <span>info@ams-indo.com / amsindo.pwt@gmail.com</span></p>
+                    <p class="d-flex mb-3"><i class="fa fa-map-marker-alt fa-lg pt-1"></i> <span>jl.raya rt 01 rw 01, Dusun 2, Rabak, Kec. Kalimanah, Kabupaten Purbalingga, Jawa Tengah 53371</span></p>
+                    <p class="d-flex mb-3"><i class="fa fa-phone-alt fa-lg pt-1"></i> <span>+62 813-9140-4595</span></p>
+                    <p class="d-flex mb-3"><i class="fa fa-phone-alt fa-lg pt-1"></i> <span>+62 857-2596-6696</span></p>
+                    <p class="d-flex mb-3"><i class="fa fa-envelope fa-lg pt-1"></i> <span>teknikalas.pbg@gmail.com</span></p>
                     <hr class="border-light my-4">
                     <h4 class="h5">Jam Kerja</h4>
-                    <p class="mb-1">Senin - Jumat: 09:00 - 17:00</p>
-                    <p>Sabtu - Minggu: Tutup</p>
+                    <p class="mb-1">Senin - Sabtu: 08:00 - 17:00</p>
+                    <p>Minggu: Tutup</p>
                 </div>
             </div>
         </div>

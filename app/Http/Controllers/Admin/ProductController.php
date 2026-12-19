@@ -78,8 +78,10 @@ class ProductController extends Controller
 
         $categories = Category::with('translations')->get();
         $brands = Brand::with('translations')->get();
+        $shops = Shop::all();
+        $vendors = Vendor::all();
 
-        return view('admin.products.create', compact('languages', 'categories', 'brands'));
+        return view('admin.products.create', compact('languages', 'categories', 'brands', 'shops', 'vendors'));
     }
 
     public function store(Request $request)
@@ -89,7 +91,9 @@ class ProductController extends Controller
         $validated = $request->validate([
             'category_id' => 'required|exists:categories,id',
             'brand_id' => 'nullable|exists:brands,id',
-            'status' => 'required|boolean',
+            'shop_id' => 'required|exists:shops,id',
+            'vendor_id' => 'required|exists:vendors,id',
+            'status' => 'required|in:active,inactive',
             'translations.'.$defaultLang.'.name' => 'required|string|max:255',
             'images.*' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
         ]);
@@ -103,7 +107,9 @@ class ProductController extends Controller
                 'slug' => $slug,
                 'category_id' => $request->category_id,
                 'brand_id' => $request->brand_id,
-                'status' => $request->status,
+                'shop_id' => $request->shop_id,
+                'vendor_id' => $request->vendor_id,
+                'status' => $request->status === 'active',
                 'product_type' => 'simple',
             ]);
 
@@ -121,7 +127,7 @@ class ProductController extends Controller
 
             if ($request->hasFile('images')) {
                 foreach ($request->file('images') as $image) {
-                    $path = $image->store('products', 'public');
+                    $path = $image->store('products', 'uploads');
 
                     $product->images()->create([
                         'name' => $image->getClientOriginalName(),
@@ -154,18 +160,17 @@ class ProductController extends Controller
     {
         $product = Product::with([
             'translations', 'images',
-            // 'variants.translations',
-            // 'variants.attributeValues',
         ])->findOrFail($id);
 
         $languages = Language::where('active', 1)->get();
         $categories = Category::with('translation')->get();
         $brands = Brand::with('translation')->get();
+        $shops = Shop::all();
+        $vendors = Vendor::all();
 
         return view('admin.products.edit', compact(
-            'product', 'languages', 'categories', 'brands'
+            'product', 'languages', 'categories', 'brands', 'shops', 'vendors'
         ));
-
     }
 
     public function update(Request $request, $id)
@@ -176,7 +181,9 @@ class ProductController extends Controller
         $validated = $request->validate([
             'category_id' => 'required|exists:categories,id',
             'brand_id' => 'nullable|exists:brands,id',
-            'status' => 'required|boolean',
+            'shop_id' => 'required|exists:shops,id',
+            'vendor_id' => 'required|exists:vendors,id',
+            'status' => 'required|in:active,inactive',
             'translations.'.$defaultLang.'.name' => 'required|string|max:255',
             'images.*' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
         ]);
@@ -203,7 +210,9 @@ class ProductController extends Controller
             $product->update([
                 'category_id' => $request->category_id,
                 'brand_id' => $request->brand_id,
-                'status' => $request->status,
+                'shop_id' => $request->shop_id,
+                'vendor_id' => $request->vendor_id,
+                'status' => $request->status === 'active',
             ]);
 
             if ($request->has('remove_images')) {
@@ -218,12 +227,8 @@ class ProductController extends Controller
 
             if ($request->hasFile('images')) {
                 foreach ($request->file('images') as $image) {
-                    $path = $image->store('products', 'public');
-                    $product->images()->create([
-                        'name' => $image->getClientOriginalName(),
-                        'image_url' => $path,
-                        'type' => 'thumb',
-                    ]);
+                    $path = $image->store('products', 'uploads');
+                    $product->images()->create(['image_url' => $path]);
                 }
             }
 

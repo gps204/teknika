@@ -7,7 +7,7 @@
     <!-- Card-like Heading for "Edit Menu" -->
     <div class="card mt-4">
         <div class="card-header card-header-bg text-white">
-            <h6>{{ __('cms.menus.edit_menu') }}</h6>
+            <h6>Edit Menu</h6>
         </div>
     </div>
 
@@ -25,7 +25,7 @@
 
                 <!-- Menu Title -->
                 <div class="mb-3">
-                    <label for="title" class="form-label">{{ __('cms.menus.menu_title') }}</label>
+                    <label for="title" class="form-label">Menu Title</label>
                     <input type="text" 
                            name="title" 
                            id="title" 
@@ -38,7 +38,7 @@
                 </div>
 
                 <!-- Submit Button -->
-                <button type="submit" class="btn btn-success">{{ __('cms.menus.button_update') }}</button>
+                <button type="submit" class="btn btn-success">Update</button>
             </form>
         </div>
     </div>

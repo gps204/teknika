@@ -4,7 +4,7 @@
 @section('content')
     <div class="card mt-4">
         <div class="card-header card-header-bg text-white">
-            <h6 class="d-flex align-items-center mb-0 dt-heading">{{ __('cms.banners.create_banner') }}</h6>
+            <h6 class="d-flex align-items-center mb-0 dt-heading">Create Banner</h6>
         </div>
         <div class="card-body">
             <form action="{{ route('admin.banners.store') }}" method="POST" enctype="multipart/form-data">
@@ -21,13 +21,13 @@
                 @endif
 
                 <div class="form-group">
-                    <label for="type">{{ __('cms.banners.banner_type') }}</label>
+                    <label for="type">Banner Type</label>
                     <select name="type" class="form-control" required>
-                        <option value="promotion">{{ __('cms.banners.promotion') }}</option>
-                        <option value="sale">{{ __('cms.banners.sale') }}</option>
-                        <option value="seasonal">{{ __('cms.banners.seasonal') }}</option>
-                        <option value="featured">{{ __('cms.banners.featured') }}</option>
-                        <option value="announcement">{{ __('cms.banners.announcement') }}</option>
+                        <option value="promotion">Promotion</option>
+                        <option value="sale">Sale</option>
+                        <option value="seasonal">Seasonal</option>
+                        <option value="featured">Featured</option>
+                        <option value="announcement">Announcement</option>
                     </select>
                 </div>
 
@@ -53,7 +53,7 @@
                                      id="{{ $language->code }}" role="tabpanel">
                                      
                                     <div class="form-group">
-                                        <label for="languages[{{ $language->code }}][title]">{{ __('cms.banners.title') }}</label>
+                                        <label for="languages[{{ $language->code }}][title]">Title</label>
                                         <input type="text" name="languages[{{ $language->code }}][title]" 
                                                class="form-control @error('languages.' . $language->code . '.title') is-invalid @enderror"
                                                value="{{ old('languages.' . $language->code . '.title') }}" required>
@@ -63,7 +63,7 @@
                                     </div>
 
                                     <div class="form-group">
-                                        <label for="languages[{{ $language->code }}][description]">{{ __('cms.banners.description') }}</label>
+                                        <label for="languages[{{ $language->code }}][description]">Description</label>
                                         <textarea name="languages[{{ $language->code }}][description]" 
                                                   class="form-control @error('languages.' . $language->code . '.description') is-invalid @enderror"
                                                   rows="3">{{ old('languages.' . $language->code . '.description') }}</textarea>
@@ -72,10 +72,10 @@
                                         @enderror
                                     </div>
 
-                                    <label class="form-label mt-2">{{ __('cms.banners.image') }} ({{ $language->code }})</label>
+                                    <label class="form-label mt-2">Image ({{ $language->code }})</label>
                                     <div class="input-group">
                                         <label for="image_file_{{ $language->code }}" class="btn btn-primary">
-                                            {{ __('cms.banners.choose_file') }}
+                                            Choose File
                                         </label>
 
                                         <input type="file" id="image_file_{{ $language->code }}" 
@@ -93,18 +93,18 @@
 
                                     <div id="image_preview_{{ $language->code }}" class="mt-2" style="display: none;">
                                         <img id="image_preview_img_{{ $language->code }}" src="#" 
-                                             alt="{{ __('cms.banners.image_preview') }}" 
+                                             alt="Image Preview" 
                                              class="img-thumbnail" style="max-width: 200px;">
                                     </div>
                                 </div>
                             @endforeach
                         </div>
                     @else
-                        <p class="text-danger">{{ __('cms.banners.no_languages_available') }}</p>
+                        <p class="text-danger">No languages available.</p>
                     @endif
                 </div>
 
-                <button type="submit" class="btn btn-primary mt-3">{{ __('cms.banners.save') }}</button>
+                <button type="submit" class="btn btn-primary mt-3">Save</button>
             </form>
         </div>
     </div>
@@ -115,7 +115,7 @@
             if (input.files.length > 0) {
                 fileNameSpan.textContent = input.files[0].name;
             } else {
-                fileNameSpan.textContent = '{{ __("cms.banners.no_file_chosen") }}';
+                fileNameSpan.textContent = 'No file chosen';
             }
         }
 

@@ -1,12 +1,13 @@
 <?php
 
-use App\Http\Controllers\ContactController;
+use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\AttributeController;
 use App\Http\Controllers\Admin\BannerController;
 use App\Http\Controllers\Admin\BlogController as AdminBlogController;
 use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Store\BlogController as StoreBlogController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\Store\ProductReviewController as StoreProductReviewController;
 use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\LanguageController;
@@ -79,6 +80,8 @@ Auth::routes();
 // ==========================
 Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
 
+    Route::post('/change-language', [AdminController::class, 'changeLanguage'])->name('change-language');
+
     Route::get('/dashboard', [App\Http\Controllers\HomeController::class, 'index'])->name('dashboard');
     Route::get('categories/data', [CategoryController::class, 'getCategories'])->name('categories.data');
     Route::post('categories/update-status', [CategoryController::class, 'updateCategoryStatus'])->name('categories.updateStatus');
@@ -97,7 +100,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::get('languages/data', [LanguageController::class, 'getData'])->name('languages.data');
     Route::post('languages/update-status', [LanguageController::class, 'updateStatus'])->name('languages.updateStatus');
 
-    Route::post('/change-language', [LanguageController::class, 'changeLanguage'])->name('change.language');
+
 
     Route::resource('menus', MenuController::class);
     Route::post('menus/data', [MenuController::class, 'getData'])->name('menus.data');

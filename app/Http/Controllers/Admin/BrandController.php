@@ -9,7 +9,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 use Yajra\DataTables\Facades\DataTables;
 
 class BrandController extends Controller
@@ -23,19 +22,33 @@ class BrandController extends Controller
     {
         if ($request->ajax()) {
             try {
-                $query = Brand::with('translation');
+                $data = Brand::with('translation')->latest()->get();
 
-                return DataTables::of($query)
+                return DataTables::of($data)
                     ->addIndexColumn()
-                    ->addColumn('logo', function ($row) {
-                        $url = $row->logo_url ? Storage::url($row->logo_url) : asset('img/no-image.png');
-                        return '<img src="' . $url . '" border="0" width="40" class="img-rounded" align="center" />';
-                    })
                     ->addColumn('name', function ($row) {
-                        return $row->translation->name ?? $row->slug;
+                        $locale = app()->getLocale();
+                        $fallbackLocale = config('app.fallback_locale', 'en');
+
+                        $translation = $row->translations->firstWhere('language_code', $locale);
+                        if ($translation && !empty($translation->name)) {
+                            return $translation->name;
+                        }
+
+                        $fallbackTranslation = $row->translations->firstWhere('language_code', $fallbackLocale);
+                        if ($fallbackTranslation && !empty($fallbackTranslation->name)) {
+                            return $fallbackTranslation->name;
+                        }
+
+                        $anyTranslation = $row->translations->first();
+                        if ($anyTranslation && !empty($anyTranslation->name)) {
+                            return $anyTranslation->name;
+                        }
+
+                        return $row->slug; // Fallback to slug if no name is found
                     })
                     ->addColumn('status', function ($row) {
-                        $checked = $row->status ? 'checked' : '';
+                        $checked = $row->status == 'active' ? 'checked' : '';
                         return '<div class="form-check form-switch">
                                     <input class="form-check-input status-toggle" type="checkbox" role="switch" data-id="' . $row->id . '" ' . $checked . '>
                                 </div>';
@@ -48,12 +61,6 @@ class BrandController extends Controller
                         return $btn;
                     })
                     ->rawColumns(['logo', 'status', 'action'])
-                    ->orderColumn('name', function ($query, $order) {
-                        $query->leftJoin('brand_translations', 'brands.id', '=', 'brand_translations.brand_id')
-                              ->where(fn($q) => $q->where('brand_translations.locale', app()->getLocale())->orWhereNull('brand_translations.locale'))
-                              ->orderBy('brand_translations.name', $order)
-                              ->select('brands.*');
-                    })
                     ->make(true);
             } catch (\Exception $e) {
                 Log::error('DataTables Error for Brands: ' . $e->getMessage());
@@ -70,52 +77,35 @@ class BrandController extends Controller
 
     public function store(Request $request)
     {
-        $defaultLang = config('app.locale');
         $validated = $request->validate([
-            'translations.' . $defaultLang . '.name' => 'required|string|max:255',
-            'translations.*.name' => 'nullable|string|max:255',
+            'slug' => 'required|string|max:255|unique:brands,slug',
+            'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'status' => 'required|in:active,inactive',
+            'translations' => 'required|array',
+            'translations.*.name' => 'required|string|max:255',
             'translations.*.description' => 'nullable|string',
-            'logo_url' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
-            'status' => 'required|boolean',
         ]);
 
-        DB::beginTransaction();
-        try {
-            $logoPath = null;
-            if ($request->hasFile('logo_url')) {
-                $logoPath = $request->file('logo_url')->store('brands', 'public');
-            }
-
-            $slug = Str::slug($request->input("translations.{$defaultLang}.name"));
-            $originalSlug = $slug;
-            $count = 1;
-            while (Brand::where('slug', $slug)->exists()) {
-                $slug = $originalSlug . '-' . $count++;
-            }
-
-            $brand = Brand::create([
-                'slug' => $slug,
-                'logo_url' => $logoPath,
-                'status' => $request->status,
-            ]);
-
-            foreach ($request->translations as $langCode => $data) {
-                if (!empty($data['name'])) {
-                    $brand->translations()->create([
-                        'language_code' => $langCode,
-                        'name' => $data['name'],
-                        'description' => $data['description'] ?? null,
-                    ]);
-                }
-            }
-
-            DB::commit();
-            return redirect()->route('admin.brands.index')->with('success', __('cms.brands.created'));
-        } catch (\Exception $e) {
-            DB::rollBack();
-            Log::error('Error creating brand: ' . $e->getMessage());
-            return redirect()->back()->with('error', __('cms.brands.error_create'))->withInput();
+        $logoPath = null;
+        if ($request->hasFile('logo')) {
+            $logoPath = $request->file('logo')->store('brands', 'public');
         }
+
+        $brand = Brand::create([
+            'slug' => $validated['slug'],
+            'status' => $validated['status'],
+            'logo_url' => $logoPath,
+        ]);
+
+        foreach ($validated['translations'] as $langCode => $data) {
+            $brand->translations()->create([
+                'language_code' => $langCode,
+                'name' => $data['name'],
+                'description' => $data['description'] ?? null,
+            ]);
+        }
+
+        return redirect()->route('admin.brands.index')->with('success', 'Brand created successfully.');
     }
 
     public function edit(Brand $brand)
@@ -148,7 +138,7 @@ class BrandController extends Controller
 
             $brand->update([
                 'logo_url' => $logoPath,
-                'status' => $request->status,
+                'status' => $request->status ? 'active' : 'inactive',
             ]);
 
             foreach ($request->translations as $langCode => $data) {
@@ -166,11 +156,11 @@ class BrandController extends Controller
             }
 
             DB::commit();
-            return redirect()->route('admin.brands.index')->with('success', __('cms.brands.updated'));
+            return redirect()->route('admin.brands.index')->with('success', 'Brand updated successfully.');
         } catch (\Exception $e) {
             DB::rollBack();
             Log::error("Error updating brand with ID {$brand->id}: " . $e->getMessage());
-            return redirect()->back()->with('error', __('cms.brands.error_update'))->withInput();
+            return redirect()->back()->with('error', 'Error updating brand.')->withInput();
         }
     }
 
@@ -181,10 +171,10 @@ class BrandController extends Controller
                 Storage::disk('public')->delete($brand->logo_url);
             }
             $brand->delete(); // Relasi (translations) akan terhapus otomatis oleh database (cascade)
-            return response()->json(['success' => true, 'message' => __('cms.brands.deleted')]);
+            return response()->json(['success' => true, 'message' => 'Brand deleted successfully.']);
         } catch (\Exception $e) {
             Log::error("Error deleting brand with ID {$brand->id}: " . $e->getMessage());
-            return response()->json(['success' => false, 'message' => __('cms.brands.error_delete')], 500);
+            return response()->json(['success' => false, 'message' => 'Error deleting brand.'], 500);
         }
     }
 
@@ -192,9 +182,9 @@ class BrandController extends Controller
     {
         try {
             $brand = Brand::findOrFail($request->id);
-            $brand->status = $request->status;
+            $brand->status = $request->status ? 'active' : 'inactive';
             $brand->save();
-            return response()->json(['success' => true, 'message' => __('cms.brands.status_updated')]);
+            return response()->json(['success' => true, 'message' => 'Brand status updated successfully.']);
         } catch (\Exception $e) {
             return response()->json(['success' => false, 'message' => 'Error updating status.'], 500);
         }

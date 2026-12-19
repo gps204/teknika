@@ -1,6 +1,6 @@
 @extends('admin.layouts.admin')
 
-@section('title', __('cms.brands.heading'))
+@section('title', 'Brands')
 
 @section('content')
 <div class="container-fluid">
@@ -8,10 +8,10 @@
         <div class="col-12">
             <div class="card">
                 <div class="card-header">
-                    <h3 class="card-title">{{ __('cms.brands.heading') }}</h3>
+                    <h3 class="card-title">Brands</h3>
                     <div class="card-tools">
                         <a href="{{ route('admin.brands.create') }}" class="btn btn-success btn-sm">
-                            <i class="fas fa-plus"></i> {{ __('cms.brands.add_new') }}
+                            <i class="fas fa-plus"></i> Add New
                         </a>
                     </div>
                 </div>
@@ -20,10 +20,9 @@
                         <thead>
                             <tr>
                                 <th>#</th>
-                                <th>{{ __('cms.brands.logo') }}</th>
-                                <th>{{ __('cms.brands.name') }}</th>
-                                <th>{{ __('cms.brands.status') }}</th>
-                                <th>{{ __('cms.brands.action') }}</th>
+                                <th>Name</th>
+                                <th>Status</th>
+                                <th>Action</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -50,22 +49,15 @@ $(function () {
     var table = $('#brands-table').DataTable({
         processing: true,
         serverSide: true,
-        ajax: {
-            url: "{{ route('admin.brands.data') }}",
-            error: function (xhr, error, thrown) {
-                console.error("DataTables Error:", xhr.responseJSON ? xhr.responseJSON.error : 'Unknown error');
-                alert('Gagal memuat data merek. Silakan periksa konsol browser (F12) untuk melihat detail error teknis.');
-            }
-        },
+        ajax: "{{ route('admin.brands.data') }}",
         columns: [
             {data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false},
-            {data: 'logo', name: 'logo', orderable: false, searchable: false},
-            {data: 'name', name: 'translation.name'},
+            {data: 'name', name: 'name'},
             {data: 'status', name: 'status', orderable: false, searchable: false},
             {data: 'action', name: 'action', orderable: false, searchable: false},
         ],
         responsive: true,
-        autoWidth: false
+        autoWidth: false,
     });
 
     // Handle status toggle
@@ -99,14 +91,14 @@ $(function () {
         var url = $(this).data('url');
 
         Swal.fire({
-            title: '{{ __("cms.brands.message_confirm") }}',
-            text: '{{ __("cms.brands.confirm_delete") }}',
+            title: 'Are you sure?',
+            text: 'You won\'t be able to revert this!',
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#d33',
             cancelButtonColor: '#3085d6',
-            confirmButtonText: '{{ __("cms.brands.message_delete") }}',
-            cancelButtonText: '{{ __("cms.brands.message_cancel") }}'
+            confirmButtonText: 'Yes, delete it!',
+            cancelButtonText: 'Cancel'
         }).then((result) => {
             if (result.isConfirmed) {
                 $.ajax({
@@ -115,7 +107,7 @@ $(function () {
                     data: { _token: '{{ csrf_token() }}' },
                     success: (response) => {
                         if (response.success) {
-                            Swal.fire('{{ __("cms.success") }}', response.message, 'success');
+                            Swal.fire('Success', response.message, 'success');
                             table.ajax.reload();
                         }
                     },
@@ -128,3 +120,4 @@ $(function () {
     });
 });
 </script>
+@endpush

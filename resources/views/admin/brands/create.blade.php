@@ -1,6 +1,6 @@
 @extends('admin.layouts.admin')
 
-@section('title', __('cms.brands.add_new'))
+@section('title', 'Add New Brand')
 
 @section('content')
 <div class="container-fluid">
@@ -8,7 +8,7 @@
         <div class="col-12">
             <div class="card">
                 <div class="card-header">
-                    <h3 class="card-title">@lang('cms.brands.add_new')</h3>
+                    <h3 class="card-title">Add New Brand</h3>
                 </div>
                 <div class="card-body">
                     @if ($errors->any())
@@ -42,7 +42,7 @@
                                             <div class="tab-pane fade show {{ $loop->first ? 'active' : '' }}" id="{{ $language->name }}" role="tabpanel">
                                                 {{-- Name Field --}}
                                                 <div class="mb-3">
-                                                    <label class="form-label">@lang('cms.brands.name') ({{ $language->code }}) @if($language->code == config('app.locale')) <span class="text-danger">*</span> @endif</label>
+                                                    <label class="form-label">Name ({{ $language->code }}) @if($language->code == config('app.locale')) <span class="text-danger">*</span> @endif</label>
                                                     <input type="text" name="translations[{{ $language->code }}][name]" class="form-control @error('translations.'.$language->code.'.name') is-invalid @enderror" value="{{ old('translations.'.$language->code.'.name') }}" {{ $language->code == config('app.locale') ? 'required' : '' }}>
                                                     @error('translations.'.$language->code.'.name')
                                                         <div class="invalid-feedback">{{ $message }}</div>
@@ -50,7 +50,7 @@
                                                 </div>
                                                 {{-- Description Field --}}
                                                 <div class="mb-3">
-                                                    <label class="form-label">@lang('cms.brands.description') ({{ $language->code }})</label>
+                                                    <label class="form-label">Description ({{ $language->code }})</label>
                                                     <textarea name="translations[{{ $language->code }}][description]" class="form-control ck-editor-multi-languages @error('translations.'.$language->code.'.description') is-invalid @enderror">{{ old('translations.'.$language->code.'.description') }}</textarea>
                                                     @error('translations.'.$language->code.'.description')
                                                         <div class="invalid-feedback">{{ $message }}</div>
@@ -71,21 +71,21 @@
                                 <div class="card">
                                     <div class="card-body">
                                         <div class="mb-3">
-                                            <label for="logo" class="form-label">@lang('cms.brands.logo')</label>
+                                            <label for="logo" class="form-label">Logo</label>
                                             <input class="form-control @error('logo_url') is-invalid @enderror" type="file" id="logo_url" name="logo_url" onchange="previewLogo(this)">
                                             @error('logo_url')
                                                 <div class="invalid-feedback">{{ $message }}</div>
                                             @enderror
                                             <div id="logo_preview" class="mt-2" style="display: none;">
-                                                <img id="logo_preview_img" src="#" alt="@lang('cms.brands.image_preview')" class="img-thumbnail" style="max-width: 200px;">
+                                                <img id="logo_preview_img" src="#" alt="Image Preview" class="img-thumbnail" style="max-width: 200px;">
                                             </div>
                                         </div>
 
                                         <div class="mb-3">
-                                            <label for="status" class="form-label">@lang('cms.brands.status')</label>
+                                            <label for="status" class="form-label">Status</label>
                                             <select class="form-select @error('status') is-invalid @enderror" id="status" name="status" required>
-                                                <option value="1" {{ old('status', '1') == '1' ? 'selected' : '' }}>@lang('cms.vendors.active')</option>
-                                                <option value="0" {{ old('status') == '0' ? 'selected' : '' }}>@lang('cms.vendors.inactive')</option>
+                                                <option value="1" {{ old('status', '1') == '1' ? 'selected' : '' }}>Active</option>
+                                                <option value="0" {{ old('status') == '0' ? 'selected' : '' }}>Inactive</option>
                                             </select>
                                             @error('status')
                                                 <div class="invalid-feedback">{{ $message }}</div>
@@ -96,8 +96,8 @@
                             </div>
                         </div>
 
-                        <button type="submit" class="btn btn-primary mt-3">@lang('cms.brands.button')</button>
-                        <a href="{{ route('admin.brands.index') }}" class="btn btn-secondary mt-3">@lang('cms.brands.message_cancel')</a>
+                        <button type="submit" class="btn btn-primary mt-3">Submit</button>
+                        <a href="{{ route('admin.brands.index') }}" class="btn btn-secondary mt-3">Cancel</a>
                     </form>
                 </div>
             </div>

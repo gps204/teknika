@@ -30,7 +30,7 @@ class ContactController extends Controller
         ]);
 
         try {
-            Mail::to('amsindo.pwt@gmail.com')->send(new ContactFormMail($validatedData));
+            Mail::to('teknikalas.pbg@gmail.com')->send(new ContactFormMail($validatedData));
             return redirect()->route('contact')->with('success', 'Pesan Anda telah berhasil dikirim. Kami akan segera menghubungi Anda.');
         } catch (\Exception $e) {
             Log::error('Contact form mail sending failed: ' . $e->getMessage());

@@ -12,7 +12,7 @@
 <div class="container">
     <div class="card mt-4">
         <div class="card-header card-header-bg text-white">
-            <h6>{{ __('cms.product_reviews.title_manage') }}</h6>
+            <h6>Manage Product Reviews</h6>
         </div>
     </div>
 
@@ -25,12 +25,12 @@
             <table id="reviews-table" class="table table-striped">
                 <thead>
                     <tr>
-                        <th>{{ __('cms.product_reviews.review_id') }}</th>
-                        <th>{{ __('cms.product_reviews.customer_name') }}</th>
-                        <th>{{ __('cms.product_reviews.product_name') }}</th>
-                        <th>{{ __('cms.product_reviews.rating') }}</th>
-                        <th>{{ __('cms.product_reviews.status') }}</th>
-                        <th>{{ __('cms.product_reviews.actions') }}</th>
+                        <th>Review ID</th>
+                        <th>Customer Name</th>
+                        <th>Product Name</th>
+                        <th>Rating</th>
+                        <th>Status</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody></tbody>
@@ -44,13 +44,13 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="deleteReviewModalLabel">{{ __('cms.product_reviews.confirm_delete') }}</h5>
+                <h5 class="modal-title" id="deleteReviewModalLabel">Confirm Delete</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body">{{ __('cms.product_reviews.delete_message') }}</div>
+            <div class="modal-body">Are you sure you want to delete this review?</div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ __('cms.product_reviews.cancel') }}</button>
-                <button type="button" class="btn btn-danger" id="confirmDeleteReview">{{ __('cms.product_reviews.delete') }}</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteReview">Delete</button>
             </div>
         </div>
     </div>
@@ -65,13 +65,9 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 
-@php
-    $datatableLang = __('cms.datatables'); // Get translation array
-@endphp
-
 @if (session('success'))
 <script>
-    toastr.success("{{ session('success') }}", "{{ __('cms.product_reviews.success') }}", {
+    toastr.success("{{ session('success') }}", "Success", {
         closeButton: true,
         progressBar: true,
         positionClass: "toast-top-right",
@@ -88,7 +84,6 @@ $('#reviews-table').DataTable({
         url: "{{ route('admin.reviews.data') }}",
         type: "GET" // Fix for 405 error
     },
-    language: {!! json_encode($datatableLang) !!}, 
     columns: [
         { data: 'id', name: 'id' },
         { data: 'customer_name', name: 'customer_name' },
